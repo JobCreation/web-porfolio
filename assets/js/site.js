@@ -28,6 +28,14 @@
       loadError: "Could not load the content. If you opened the file directly, start it with run.bat instead.",
     },
   };
+  TEXT.ko.sideMail = "이메일 보내기"; TEXT.ko.sidePrint = "PDF로 저장"; TEXT.ko.toTop = "맨 위로";
+  TEXT.en.sideMail = "Send email"; TEXT.en.sidePrint = "Save as PDF"; TEXT.en.toTop = "Back to top";
+  // 한국어 화면에서 섹션 제목 위에 붙는 작은 영문 라벨
+  var EYEBROW = {
+    about: "About", fit: "Role Fit", projects: "Projects", process: "Process", capabilities: "Strengths",
+    skills: "Skills", experience: "Career", education: "Education", awards: "Certificates", story: "Story",
+    album: "Album", links: "Links", contribution: "Contribution",
+  };
   var labels = {};
   function t(key) { return String(labels[key] || "").trim() || TEXT[LANG][key] || TEXT.ko[key] || key; }
 
@@ -107,32 +115,47 @@
 
   /* ---------- 섹션 ---------- */
 
+  // 첫 화면: 검정 띠 위에 큰 문장(왼쪽)과 핵심 수치(오른쪽)
   function hero(d) {
+    var p = d.profile || {};
+    return h("section", { class: "hero" },
+      h("div", { class: "wrap hero-grid" },
+        h("div", { class: "hero-copy" },
+          h("div", { class: "label" }, p.tagline || "Portfolio"),
+          h("h1", null, p.headline ? marked(p.headline, p.headlineMark) : (p.name || "")),
+          p.lede && h("p", { class: "lede" }, p.lede),
+          h("div", { class: "cta" },
+            has(d.fit) && h("a", { class: "btn primary", href: "#fit" }, t("ctaFit") + " ↓"),
+            has(d.projects) && h("a", { class: "btn" + (has(d.fit) ? "" : " primary"), href: "#projects" }, t("ctaProjects") + " ↓"),
+            reachable(p) && h("a", { class: "textlink", href: "#contact" }, t("ctaContact")))),
+        has(d.stats) && h("div", { class: "stats" }, d.stats.map(function (s) {
+          return h("div", { class: "stat" }, h("b", { class: "num" }, s.value), h("span", null, s.label));
+        }))));
+  }
+
+  // 왼쪽 프로필 기둥: 사진, 이름, 버튼, 연락처. 넓은 화면에서는 스크롤해도 따라온다.
+  function side(d) {
     var p = d.profile || {};
     var name = p.name || "";
     var photo = p.photo
       ? h("img", { src: asset(p.photo), alt: name + " " + t("photo") })
       : h("div", { class: "ph", "aria-hidden": "true" }, name.slice(0, 1));
-    return h("section", { class: "hero wrap" },
-      h("div", { class: "hero-grid" },
-        h("div", { class: "hero-copy" },
-          h("div", { class: "label" }, p.tagline || "Portfolio"),
-          h("h1", null, p.headline ? marked(p.headline, p.headlineMark) : name),
-          p.lede && h("p", { class: "lede" }, p.lede)),
-        h("figure", { class: "portrait" }, photo,
-          h("figcaption", { class: "nametag" },
-            h("strong", null, name, h("i", null, ".")),
-            p.nameEn && h("span", { class: "en" }, p.nameEn),
-            p.role && h("span", { class: "role" }, p.role))),
-        h("div", { class: "cta" },
-          has(d.fit) && h("a", { class: "btn primary", href: "#fit" }, t("ctaFit") + " ↓"),
-          has(d.projects) && h("a", { class: "btn" + (has(d.fit) ? "" : " primary"), href: "#projects" }, t("ctaProjects") + " ↓"),
-          link(t("resume"), p.resumeUrl, "btn"),
-          link(t("portfolio"), p.portfolioUrl, "btn"),
-          reachable(p) && h("a", { class: "textlink", href: "#contact" }, t("ctaContact")))),
-      has(d.stats) && h("div", { class: "stats" }, d.stats.map(function (s) {
-        return h("div", { class: "stat" }, h("b", { class: "num" }, s.value), h("span", null, s.label));
-      })));
+    function go(label, href) { return h("a", { class: "btn", href: href }, label, h("span", { "aria-hidden": "true" }, "→")); }
+    return h("aside", { class: "side" },
+      h("figure", { class: "portrait" }, photo),
+      h("div", { class: "side-body" },
+        h("div", { class: "who" },
+          h("strong", null, name, h("i", null, ".")),
+          p.nameEn && h("span", { class: "en" }, p.nameEn),
+          p.role && h("span", { class: "role" }, p.role)),
+        h("div", { class: "side-acts" },
+          p.email && h("a", { class: "btn primary", href: "mailto:" + p.email }, t("sideMail"), h("span", { "aria-hidden": "true" }, "→")),
+          safeUrl(p.resumeUrl) && go(t("resume"), safeUrl(p.resumeUrl)),
+          safeUrl(p.portfolioUrl) && go(t("portfolio"), safeUrl(p.portfolioUrl)),
+          h("button", { class: "btn", type: "button", onclick: function () { window.print(); } }, t("sidePrint"), h("span", { "aria-hidden": "true" }, "→"))),
+        h("div", { class: "side-info" },
+          p.email && link(p.email, "mailto:" + p.email),
+          p.phone && link(p.phone, "tel:" + String(p.phone).replace(/[^0-9+]/g, "")))));
   }
 
   function about(d) {
@@ -203,9 +226,9 @@
         has(p.links) && h("div", { class: "links" }, p.links.map(function (l) { return link(l.label, l.url, "btn small"); }))));
   }
 
-  function rows(items, whenKey) {
+  function rows(items, whenKey, cls) {
     if (!has(items)) return null;
-    return h("div", { class: "rows" }, items.map(function (x) {
+    return h("div", { class: "rows" + (cls ? " " + cls : "") }, items.map(function (x) {
       return h("div", { class: "row" },
         h("div", { class: "when" }, x[whenKey || "period"]),
         h("div", null,
@@ -319,10 +342,10 @@
       ["about", about(d)],
       ["fit", fit(d)],
       ["projects", projects(d)],
-      ["process", flow(d), "dark"],
+      ["process", flow(d), "soft"],
       ["capabilities", capabilities(d)],
       ["skills", skills(d)],
-      ["experience", rows(d.experience)],
+      ["experience", rows(d.experience, null, "timeline")],
       ["education", rows(d.education)],
       ["awards", rows(d.awards, "date")],
       ["story", story(d)],
@@ -331,19 +354,23 @@
       ["contribution", contribution(d), "dark"],
     ].filter(function (x) { return x[1]; });
 
-    // 검정 띠(dark)는 화면 폭 전체를 쓰고, 나머지는 가운데 폭 안에 둔다
-    var body = defs.map(function (x, i) {
-      return h("section", { class: "band" + (x[2] ? " " + x[2] : ""), id: x[0] },
-        h("div", { class: "wrap section" },
+    // 검정 띠(dark)는 화면 폭 전체를 쓰고, 나머지는 프로필 기둥 오른쪽 칸에 둔다
+    var inner = [], wide = [];
+    defs.forEach(function (x, i) {
+      var dark = x[2] === "dark";
+      var eyebrow = LANG === "ko" && EYEBROW[x[0]];
+      (dark ? wide : inner).push(h("section", { class: "band" + (x[2] ? " " + x[2] : ""), id: x[0] },
+        h("div", { class: dark ? "wrap section" : "section" },
           h("header", null,
-            h("div", { class: "num" }, String(i + 1).padStart(2, "0")),
+            h("div", { class: "num" }, String(i + 1).padStart(2, "0"), eyebrow ? h("span", null, eyebrow) : null),
             h("h2", null, t(x[0]))),
-          x[1]));
+          x[1])));
     });
     var c = contact(d);
-    main.replaceChildren(hero(d));
-    append(main, body);
+    main.replaceChildren(hero(d), h("div", { class: "wrap shell" }, side(d), h("div", { class: "main" }, inner)));
+    append(main, wide);
     if (c) main.append(c);
+    main.append(h("a", { class: "totop", href: "#top", "aria-label": t("toTop"), title: t("toTop") }, "↑"));
 
     nav.setAttribute("aria-label", t("navLabel"));
     nav.replaceChildren.apply(nav, defs.map(function (x) { return h("a", { href: "#" + x[0] }, t(x[0])); })

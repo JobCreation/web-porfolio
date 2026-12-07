@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T12:00:00.000Z"
+    "updatedAt": "2026-12-07T11:35:30.000Z"
   },
   "profile": {
     "name": "Seungwoo Park",
@@ -10,7 +10,7 @@
     "headline": "I turn vague field problems into data questions, and build verified AI agents to solve them.",
     "headlineMark": "verified AI agents",
     "lede": "I built LangGraph agents, RAG and fine-tuning end to end in a local environment for public civil-complaint work. I report numbers measured on the same test set, together with the limits that remain.",
-    "bio": "I built CityCare AI, a local AI intake service that tells a district-office complaint handler which department owns a complaint, how urgent it is, and what the manual says to do. I turned the requirements into metrics and chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints.\n\nI do not take a model's answer on trust. I keep training and test data apart, check with statistics that an improvement is not chance, and write down the numbers that missed their target. The requirements analysis and documentation I learned in a master's program in software analysis and design are the basis for this.",
+    "bio": "I started as a developer building groupware solutions, then worked as a researcher on nationally funded projects with medical and chemical-safety data, connecting field data to systems. I hold a master's degree in software analysis and design.\n\nToday I turn repetitive field work into agent workflows on local LLMs. I am building an on-premise AI workflow with n8n, Ollama and Qdrant that never sends internal data to an external API. In CityCare AI, built for district-office complaint work, I chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints.\n\nAs an AI coach for POSCO's AX corporate training, I assess employees' project ideas for technical feasibility. My strength is turning the work of different job roles into concrete problems that can be automated.\n\nI do not take a model's answer on trust. I use AI coding agents such as Claude Code every day, but I run and verify the generated code myself, and I write down the numbers that missed their target.",
     "photo": "uploads/1795733829313-ll6tz4.jpg",
     "email": "seungwoo489@gmail.com",
     "resumeUrl": "",
@@ -105,9 +105,10 @@
       "evidence": [
         "Reframed 'classify complaints' as 'never miss an urgent complaint' and set urgent recall ≥ 0.95 as the first success criterion",
         "Compared prompting, rules, RAG and few-shot first, calculated error cost, and decided on fine-tuning only when they fell short (decision record ADR-001)",
-        "Checked the real distribution with public data (3,450 Seoul complaints, 109 call-center FAQs), found about 30% of real complaints were out of scope, and added a scope-check path"
+        "Checked the real distribution with public data (3,450 Seoul complaints, 109 call-center FAQs), found about 30% of real complaints were out of scope, and added a scope-check path",
+        "As an AI coach for POSCO's AX corporate training, I review employees' project proposals and assess their technical feasibility"
       ],
-      "source": "CityCare AI"
+      "source": "CityCare AI · TeamSparta AI Coach"
     },
     {
       "need": "Building the agent's knowledge base (RAG)",
@@ -136,9 +137,10 @@
       "evidence": [
         "Merged the QLoRA adapter, quantized it to GGUF Q4_K_M (7.51GB → 2.33GB) and registered it in Ollama. Agreement with the unquantized model is 1.0, at 0.29s per case on GPU",
         "Managed virtual keys, model permissions, rate limits, fallback and usage logs in one place with a LiteLLM gateway (Docker + PostgreSQL)",
-        "Built an authenticated, rate-limited API with FastAPI. The whole path runs on one PC without any external commercial LLM (1.12s average end to end)"
+        "Built an authenticated, rate-limited API with FastAPI. The whole path runs on one PC without any external commercial LLM (1.12s average end to end)",
+        "Building an on-premise environment that runs with no external API: n8n, Ollama, Qdrant and PostgreSQL in a single Docker Compose stack"
       ],
-      "source": "CityCare AI · Minwon Mate"
+      "source": "CityCare AI · Minwon Mate · Sovereign AI Work Automation Platform"
     },
     {
       "need": "Meeting public-sector security requirements",
@@ -157,9 +159,10 @@
       "evidence": [
         "Wrote a 21-page development document covering architecture, the reason for each technology, progress, evaluation results and limits",
         "Recorded technical decisions as ADRs and the deployed model with a model card and checksum",
-        "Wrote down the numbers that missed their target (category F1 0.834 against 0.95) and the next steps, without hiding them"
+        "Wrote down the numbers that missed their target (category F1 0.834 against 0.95) and the next steps, without hiding them",
+        "Handled client requirements analysis and project management deliverables on groupware deployment projects"
       ],
-      "source": "CityCare AI · M.S. (Software Analysis and Design)"
+      "source": "CityCare AI · M.S. (Software Analysis and Design) · Kaoni Inc."
     }
   ],
   "projects": [
@@ -177,13 +180,45 @@
         "Safety: 0 leaks after masking personal data, 22 of 23 red-team attacks blocked, and logs keep an HMAC fingerprint instead of the text",
         "Remaining limits: category F1 0.834 (target 0.95) and urgency F1 0.887 (target 0.90) fall short. It is a course project built on 1,200 synthetic complaints, so it must be re-evaluated on real ones"
       ],
-      "stack": ["Python", "LangGraph", "LangChain", "QLoRA (Unsloth)", "Qwen3-4B", "Ollama", "LiteLLM", "FastAPI", "FAISS", "bge-m3", "n8n", "Docker", "PostgreSQL", "pytest"],
-      "tags": ["AI", "Public sector", "RAG", "Agent"],
+      "stack": [
+        "Python",
+        "LangGraph",
+        "LangChain",
+        "QLoRA (Unsloth)",
+        "Qwen3-4B",
+        "Ollama",
+        "LiteLLM",
+        "FastAPI",
+        "FAISS",
+        "bge-m3",
+        "n8n",
+        "Docker",
+        "PostgreSQL",
+        "pytest"
+      ],
+      "tags": [
+        "AI",
+        "Public sector",
+        "RAG",
+        "Agent"
+      ],
       "metrics": [
-        { "value": "0.966", "label": "Urgent recall (target 0.95 met)" },
-        { "value": "0.834", "label": "Category Macro-F1 (base 0.519)" },
-        { "value": "100%", "label": "Answers with a cited clause" },
-        { "value": "1.12s", "label": "Average end-to-end response (p95 1.36s)" }
+        {
+          "value": "0.966",
+          "label": "Urgent recall (target 0.95 met)"
+        },
+        {
+          "value": "0.834",
+          "label": "Category Macro-F1 (base 0.519)"
+        },
+        {
+          "value": "100%",
+          "label": "Answers with a cited clause"
+        },
+        {
+          "value": "1.12s",
+          "label": "Average end-to-end response (p95 1.36s)"
+        }
       ],
       "image": "",
       "links": []
@@ -201,14 +236,70 @@
         "Operations: Docker Compose and Kubernetes (NetworkPolicy, HPA) deployment, CI quality gates, 5 failure drills and OpenTelemetry metrics",
         "Remaining work: all numbers are on synthetic data. Re-measuring on a real legal corpus, ID-based (OpenID4VP) signed approval and the local LLM path are still planned"
       ],
-      "stack": ["Python", "FastAPI", "LangGraph", "OPA (Rego)", "PostgreSQL · pgvector", "BM25", "networkx", "Docker", "Kubernetes", "OpenTelemetry", "pytest"],
-      "tags": ["AI", "Public sector", "RAG", "Agent"],
-      "metrics": [
-        { "value": "0.991", "label": "Recall@5 (54 synthetic golden questions)" },
-        { "value": "0", "label": "Expired or out-of-clearance citations" },
-        { "value": "4 levels", "label": "Model routing by sensitivity" },
-        { "value": "55", "label": "Automated tests" }
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "OPA (Rego)",
+        "PostgreSQL · pgvector",
+        "BM25",
+        "networkx",
+        "Docker",
+        "Kubernetes",
+        "OpenTelemetry",
+        "pytest"
       ],
+      "tags": [
+        "AI",
+        "Public sector",
+        "RAG",
+        "Agent"
+      ],
+      "metrics": [
+        {
+          "value": "0.991",
+          "label": "Recall@5 (54 synthetic golden questions)"
+        },
+        {
+          "value": "0",
+          "label": "Expired or out-of-clearance citations"
+        },
+        {
+          "value": "4 levels",
+          "label": "Model routing by sensitivity"
+        },
+        {
+          "value": "55",
+          "label": "Automated tests"
+        }
+      ],
+      "image": "",
+      "links": []
+    },
+    {
+      "title": "Sovereign AI Work Automation Platform",
+      "period": "2025.10 – ongoing",
+      "role": "Individual project",
+      "summary": "An on-premise AI automation environment that processes internal documents without sending them to an external LLM API (n8n × local LLM)",
+      "highlights": [
+        "Background: answers the security requirement that internal documents and data cannot go to an external LLM API",
+        "Setup: n8n, Ollama, Qdrant and PostgreSQL in a single Docker Compose stack, running locally with no external API",
+        "Flow: document intake from a shared folder (inbox) → n8n workflow → embedding and loading into Qdrant → RAG question answering → results saved (outbox)"
+      ],
+      "stack": [
+        "n8n",
+        "Ollama",
+        "Qdrant",
+        "PostgreSQL",
+        "Docker Compose",
+        "RAG"
+      ],
+      "tags": [
+        "AI",
+        "RAG",
+        "Agent"
+      ],
+      "metrics": [],
       "image": "",
       "links": []
     },
@@ -222,16 +313,56 @@
         "Masks phone numbers, resident registration numbers and email addresses before they reach the model, so personal data does not leave the PC",
         "Streams the answer as it is written and shows response time and token count"
       ],
-      "stack": ["FastAPI", "Ollama", "Qwen", "Python"],
-      "tags": ["AI", "Public sector"],
+      "stack": [
+        "FastAPI",
+        "Ollama",
+        "Qwen",
+        "Python"
+      ],
+      "tags": [
+        "AI",
+        "Public sector"
+      ],
       "metrics": [
-        { "value": "4", "label": "Answer setups compared" },
-        { "value": "3 types", "label": "Personal data masked automatically" }
+        {
+          "value": "4",
+          "label": "Answer setups compared"
+        },
+        {
+          "value": "3 types",
+          "label": "Personal data masked automatically"
+        }
       ],
       "image": "",
       "links": [
-        { "label": "GitHub", "url": "https://github.com/JobCreation/minwon-mate" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JobCreation/minwon-mate"
+        }
       ]
+    },
+    {
+      "title": "Interactive Media Art with AI and Tracking",
+      "period": "2025.08 – 2026",
+      "role": "KOCCA NCA · Arts Council Korea APE EXPANSION",
+      "summary": "Two media-art works that turn generative AI and motion tracking into exhibition pieces",
+      "highlights": [
+        "DEEP SOOM: DAY·NIGHT — planning and AI part. Shown commercially on the COEX S-Live and K-Pop Square LED screens in 2026.02",
+        "An Ear That Reaches You — an installation that tracks sign-language motion with MediaPipe and Kinect and turns it into point clouds and sound. Final selection for APE EXPANSION 2026 (team lead)"
+      ],
+      "stack": [
+        "Generative AI",
+        "Unity",
+        "MediaPipe",
+        "Kinect"
+      ],
+      "tags": [
+        "AI",
+        "Media art"
+      ],
+      "metrics": [],
+      "image": "",
+      "links": []
     }
   ],
   "album": [],
@@ -239,32 +370,115 @@
     {
       "group": "Code and documents",
       "items": [
-        { "label": "GitHub", "url": "https://github.com/JobCreation" },
-        { "label": "Minwon Mate repository", "url": "https://github.com/JobCreation/minwon-mate" },
-        { "label": "Portfolio document", "url": "https://drive.google.com/file/d/1z1Hl1P111E8960h9-jsFSwGgArNv9RBV/view" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JobCreation"
+        },
+        {
+          "label": "Minwon Mate repository",
+          "url": "https://github.com/JobCreation/minwon-mate"
+        },
+        {
+          "label": "Portfolio document",
+          "url": "https://drive.google.com/file/d/1z1Hl1P111E8960h9-jsFSwGgArNv9RBV/view"
+        },
+        {
+          "label": "Profile site",
+          "url": "https://parkseungwoo-profile.vercel.app"
+        }
       ]
     },
     {
       "group": "Activities",
       "items": [
-        { "label": "Research activity", "url": "https://blog.naver.com/we_are_youth/223818606133" },
-        { "label": "APEC Camp archive 26", "url": "https://thearts.arko.or.kr/apecamp/archive/26" },
-        { "label": "APEC Camp archive 27", "url": "https://thearts.arko.or.kr/apecamp/archive/27" },
-        { "label": "Litt.ly", "url": "https://litt.ly/0115" }
+        {
+          "label": "Research activity",
+          "url": "https://blog.naver.com/we_are_youth/223818606133"
+        },
+        {
+          "label": "APEC Camp archive 26",
+          "url": "https://thearts.arko.or.kr/apecamp/archive/26"
+        },
+        {
+          "label": "APEC Camp archive 27",
+          "url": "https://thearts.arko.or.kr/apecamp/archive/27"
+        },
+        {
+          "label": "Litt.ly",
+          "url": "https://litt.ly/0115"
+        }
       ]
     }
   ],
   "labels": {},
   "experience": [
     {
-      "period": "2025 – present",
-      "title": "Writing",
-      "org": "",
+      "period": "2025.11 – present",
+      "title": "AI Coach (freelance)",
+      "org": "TeamSparta · POSCO Human Resources Development Institute, AX training and hackathon",
       "description": "",
-      "points": []
+      "points": [
+        "Review employees' AI project proposals and assess technical feasibility in 1:1 Q&A",
+        "Guide data collection and preparation before the hands-on work, and give tailored feedback on project bottlenecks",
+        "Coach hackathon teams"
+      ]
+    },
+    {
+      "period": "2025 – present",
+      "title": "Artist",
+      "org": "Interactive media art with AI and motion tracking",
+      "description": "",
+      "points": [
+        "DEEP SOOM: DAY·NIGHT: planning and AI part, shown on COEX LED screens in 2026.02",
+        "An Ear That Reaches You: final selection for APE EXPANSION 2026 (team lead)"
+      ]
+    },
+    {
+      "period": "2024.12 – 2025.03",
+      "title": "Associate, Consulting Department",
+      "org": "Neurolines Inc.",
+      "description": "",
+      "points": [
+        "Analysis of chemical-safety data"
+      ]
+    },
+    {
+      "period": "2021.02 – 2021.06",
+      "title": "Research Fellow, Family Medicine",
+      "org": "Ajou University Medical Center",
+      "description": "",
+      "points": [
+        "Preprocessing and analysis of patient bone-density data"
+      ]
+    },
+    {
+      "period": "2019.05 – 2020.02",
+      "title": "Researcher (intern), Medical Robotics",
+      "org": "Korea Institute of Science and Technology (KIST)",
+      "description": "",
+      "points": [
+        "Research on nationally funded projects",
+        "Grant applications and research budget execution"
+      ]
+    },
+    {
+      "period": "2016.02 – 2018.12",
+      "title": "Associate, Consulting Team",
+      "org": "Kaoni Inc.",
+      "description": "",
+      "points": [
+        "Development, deployment and consulting for a groupware solution",
+        "Client requirements analysis and project management deliverables"
+      ]
     }
   ],
   "education": [
+    {
+      "period": "2026.09 – 2026.11",
+      "title": "AI Agent Course for Urban Problem Solving",
+      "org": "University of Seoul",
+      "description": "Seoul Software Academy University+ · a hands-on course in generative AI, RAG, fine-tuning and agents. Built CityCare AI as the midterm project."
+    },
     {
       "period": "2014.03 – 2016.02",
       "title": "Master's degree",
@@ -272,76 +486,195 @@
       "description": "Department of Software Analysis and Design"
     },
     {
-      "period": "2026.09 – 2026.11",
-      "title": "AI Agent Course for Urban Problem Solving",
-      "org": "University of Seoul",
-      "description": "Seoul Software Academy University+ · a hands-on course in generative AI, RAG, fine-tuning and agents. Built CityCare AI as the midterm project."
+      "period": "– 2013.02",
+      "title": "Bachelor's degree",
+      "org": "",
+      "description": "Electronics and Communication Engineering"
     }
   ],
-  "awards": [],
+  "awards": [
+    {
+      "date": "2026.01",
+      "title": "NCA New Content Academy (LED.ART)",
+      "org": "Korea Creative Content Agency"
+    },
+    {
+      "date": "2025.08",
+      "title": "Microsoft Azure Data Fundamentals (DP-900)",
+      "org": "Microsoft"
+    },
+    {
+      "date": "2023.06",
+      "title": "ISO 9001 · 14001 · 45001 Provisional Auditor",
+      "org": "IQCS"
+    },
+    {
+      "date": "2023.05",
+      "title": "IPAT Intellectual Property Ability Test, Level 6",
+      "org": "Korea Invention Promotion Association"
+    },
+    {
+      "date": "",
+      "title": "Research Administration Training, basic course",
+      "org": "KEIT"
+    }
+  ],
   "skills": [
     {
       "group": "Agents · LLM",
-      "items": ["LangGraph (conditional edges, checkpointer, HITL)", "LangChain (LCEL, document splitting)", "QLoRA fine-tuning (Unsloth · PEFT)", "Prompt design · enforced JSON schema"]
+      "items": [
+        "LangGraph (conditional edges, checkpointer, HITL)",
+        "n8n (AI Agent and LangChain nodes, workflow design)",
+        "LangChain (LCEL, document splitting)",
+        "QLoRA fine-tuning (Unsloth · PEFT)",
+        "Prompt design · enforced JSON schema"
+      ]
     },
     {
       "group": "RAG · Retrieval",
-      "items": ["bge-m3 embeddings · FAISS", "BM25 (Kiwi morphemes) · RRF · reranking", "Retrieval quality evaluation with Ragas"]
+      "items": [
+        "bge-m3 embeddings · FAISS · Qdrant",
+        "BM25 (Kiwi morphemes) · RRF · reranking",
+        "Retrieval quality evaluation with Ragas"
+      ]
     },
     {
       "group": "Evaluation · Data",
-      "items": ["scikit-learn metrics (Macro-F1, recall)", "Bootstrap CI · McNemar test", "Training data building · group split · augmentation", "PyTorch basics (tensors, autograd, TextCNN)"]
+      "items": [
+        "scikit-learn metrics (Macro-F1, recall)",
+        "Bootstrap CI · McNemar test",
+        "Training data building · group split · augmentation",
+        "Preprocessing and analysis of medical and chemical-safety data",
+        "PyTorch basics (tensors, autograd, TextCNN)"
+      ]
     },
     {
       "group": "Serving · Infrastructure",
-      "items": ["Python · FastAPI", "Ollama (GGUF quantized models)", "LiteLLM gateway", "Docker Compose · PostgreSQL", "n8n workflow automation"]
+      "items": [
+        "Python · FastAPI",
+        "Ollama (local LLM serving, GGUF quantization)",
+        "LiteLLM gateway",
+        "Docker Compose · PostgreSQL",
+        "On-premise AI stack setup",
+        "Azure fundamentals (DP-900)"
+      ]
     },
     {
       "group": "Working tools",
-      "items": ["Step-by-step development with AI coding tools", "Automated tests with pytest", "ADRs · development log · model cards"]
+      "items": [
+        "AI coding agents such as Claude Code",
+        "Automated tests with pytest",
+        "ADRs · development log · model cards"
+      ]
+    },
+    {
+      "group": "Interactive",
+      "items": [
+        "Unity",
+        "MediaPipe · Kinect motion tracking",
+        "Generative AI content"
+      ]
     }
   ],
   "capabilities": [
     {
       "title": "Agent design",
       "summary": "I make the branches of a workflow and the points of human intervention visible as a graph.",
-      "evidence": ["10-step flow with LangGraph State, Nodes and conditional edges", "Verified-retrieval loop and interrupt/resume human review", "Connected to the intake channel with an n8n webhook"]
+      "evidence": [
+        "10-step flow with LangGraph State, Nodes and conditional edges",
+        "Verified-retrieval loop and interrupt/resume human review",
+        "Connected to the intake channel with an n8n webhook"
+      ]
     },
     {
       "title": "Evaluation and verification",
       "summary": "I compare on the same data and metrics, and check whether a difference is chance.",
-      "evidence": ["Chose the design by comparing 4 approaches on 185 test cases", "Bootstrap confidence intervals · McNemar test", "Measured the noise band with 3 seeds (±0.104) and did not count differences inside it as improvement"]
+      "evidence": [
+        "Chose the design by comparing 4 approaches on 185 test cases",
+        "Bootstrap confidence intervals · McNemar test",
+        "Measured the noise band with 3 seeds (±0.104) and did not count differences inside it as improvement"
+      ]
     },
     {
       "title": "Local serving and safety",
       "summary": "I deploy end to end in a setup where data does not leave the machine.",
-      "evidence": ["QLoRA → GGUF → Ollama, LiteLLM gateway", "PII masking, injection blocking, HMAC audit log", "Confirmed that requests with no key, a wrong key or a disallowed model are refused"]
+      "evidence": [
+        "QLoRA → GGUF → Ollama, LiteLLM gateway",
+        "PII masking, injection blocking, HMAC audit log",
+        "Confirmed that requests with no key, a wrong key or a disallowed model are refused"
+      ]
     },
     {
       "title": "Problem definition and documentation",
       "summary": "I turn requirements into metrics and write down decisions and limits.",
-      "evidence": ["Fixed 5 success criteria as numbers before development", "ADRs, model card, 21-page development document", "Used public data to check how synthetic data differs from the real distribution"]
+      "evidence": [
+        "Fixed 5 success criteria as numbers before development",
+        "ADRs, model card, 21-page development document",
+        "Used public data to check how synthetic data differs from the real distribution"
+      ]
     }
   ],
   "process": [
-    { "title": "Define the problem", "when": "Before starting", "text": "I write down whose decision I am helping and what must not be missed, as success numbers." },
-    { "title": "Compare with a baseline", "when": "Design", "text": "I measure light methods such as prompting and RAG first, and move to heavier ones like fine-tuning only when they fall short." },
-    { "title": "Verify", "when": "Build", "text": "I check results with a held-out test set, statistical tests, red-teaming and automated tests." },
-    { "title": "Record", "when": "Wrap-up", "text": "I document the reasons for decisions, the measurements, the targets that were missed and the next steps." }
+    {
+      "title": "Define the problem",
+      "when": "Before starting",
+      "text": "I write down whose decision I am helping and what must not be missed, as success numbers."
+    },
+    {
+      "title": "Compare with a baseline",
+      "when": "Design",
+      "text": "I measure light methods such as prompting and RAG first, and move to heavier ones like fine-tuning only when they fall short."
+    },
+    {
+      "title": "Verify",
+      "when": "Build",
+      "text": "I check results with a held-out test set, statistical tests, red-teaming and automated tests."
+    },
+    {
+      "title": "Record",
+      "when": "Wrap-up",
+      "text": "I document the reasons for decisions, the measurements, the targets that were missed and the next steps."
+    }
   ],
   "story": [
     {
       "chapter": "Act 1",
-      "period": "2026.09 – 2026.11",
+      "period": "2016 – 2018",
+      "title": "Building systems",
+      "org": "Kaoni Inc.",
+      "text": "I developed and deployed a groupware solution, and learned to analyze client requirements and turn them into deliverables."
+    },
+    {
+      "chapter": "Act 2",
+      "period": "2019 – 2025",
+      "title": "Working with data",
+      "org": "KIST · Ajou University Medical Center · Neurolines Inc.",
+      "text": "I worked on nationally funded research and on medical and chemical-safety data analysis, connecting field data to systems."
+    },
+    {
+      "chapter": "Act 3",
+      "period": "2025 – present",
       "title": "Putting AI to work as a tool",
-      "org": "University of Seoul applied AI course",
-      "text": "I learned generative AI, RAG, fine-tuning and agents hands-on and built services that support civil-complaint work. I spent as much time measuring and recording as building."
+      "org": "University of Seoul applied AI course · TeamSparta",
+      "text": "I build services that support civil-complaint work with local LLMs, RAG and agents, and assess employees' projects as an AI coach. I spend as much time measuring and recording as building."
     }
   ],
   "contribution": [
-    { "title": "Designing and building work agents", "text": "I break an agency's workflow into steps and branches, build it as a LangGraph agent, and connect it to APIs, databases and documents." },
-    { "title": "Agent evaluation", "text": "I set scenario test sets and metrics first, then run the cycle of error analysis → reinforcement → re-evaluation." },
-    { "title": "RAG knowledge base and closed-network deployment", "text": "I build retrieval pipelines that answer from an agency's documents, and deploy them in a setup where data does not leave the network." },
-    { "title": "Communicating with the client", "text": "I put measurements and limits into words a non-developer can use, and deliver them as design documents and reports." }
+    {
+      "title": "Designing and building work agents",
+      "text": "I break an agency's workflow into steps and branches, build it as a LangGraph agent, and connect it to APIs, databases and documents."
+    },
+    {
+      "title": "Agent evaluation",
+      "text": "I set scenario test sets and metrics first, then run the cycle of error analysis → reinforcement → re-evaluation."
+    },
+    {
+      "title": "RAG knowledge base and closed-network deployment",
+      "text": "I build retrieval pipelines that answer from an agency's documents, and deploy them in a setup where data does not leave the network."
+    },
+    {
+      "title": "Communicating with the client",
+      "text": "I put measurements and limits into words a non-developer can use, and deliver them as design documents and reports."
+    }
   ]
 }

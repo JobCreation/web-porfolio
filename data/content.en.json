@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-07T12:00:00.000Z"
+  },
+  "profile": {
+    "name": "Seungwoo Park",
+    "nameEn": "PARK SEUNGWOO",
+    "role": "AI Engineer (FDE)",
+    "tagline": "Forward Deployed AI Engineer · 2026",
+    "headline": "I turn vague field problems into data questions, and build verified AI agents to solve them.",
+    "headlineMark": "verified AI agents",
+    "lede": "I built LangGraph agents, RAG and fine-tuning end to end in a local environment for public civil-complaint work. I report numbers measured on the same test set, together with the limits that remain.",
+    "bio": "I built CityCare AI, a local AI intake service that tells a district-office complaint handler which department owns a complaint, how urgent it is, and what the manual says to do. I turned the requirements into metrics and chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints.\n\nI do not take a model's answer on trust. I keep training and test data apart, check with statistics that an improvement is not chance, and write down the numbers that missed their target. The requirements analysis and documentation I learned in a master's program in software analysis and design are the basis for this.",
+    "photo": "uploads/1795733829313-ll6tz4.jpg",
+    "email": "seungwoo489@gmail.com",
+    "resumeUrl": "",
+    "portfolioUrl": "",
+    "phone": "010-8259-7188",
+    "contactLine": "If you have a public-sector problem to solve with data and agents, please get in touch.",
+    "links": [
+      {
+        "label": "Research activity",
+        "url": "https://blog.naver.com/we_are_youth/223818606133"
+      },
+      {
+        "label": "Portfolio document",
+        "url": "https://drive.google.com/file/d/1z1Hl1P111E8960h9-jsFSwGgArNv9RBV/view"
+      },
+      {
+        "label": "APEC Camp archive 26",
+        "url": "https://thearts.arko.or.kr/apecamp/archive/26"
+      },
+      {
+        "label": "APEC Camp archive 27",
+        "url": "https://thearts.arko.or.kr/apecamp/archive/27"
+      },
+      {
+        "label": "Litt.ly",
+        "url": "https://litt.ly/0115"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/JobCreation"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": "0.966",
+      "label": "Recall on urgent complaints (up from 0.576 for the base model, 185 test cases)"
+    },
+    {
+      "value": "100%",
+      "label": "Answers that cite a clause from the manual"
+    },
+    {
+      "value": "22 / 23",
+      "label": "Prompt-injection and bypass attacks blocked (0 normal complaints blocked)"
+    },
+    {
+      "value": "63",
+      "label": "Automated tests passing (pipeline, guardrails, graph)"
+    }
+  ],
+  "principles": [
+    {
+      "key": "Define",
+      "text": "Before building, I write down whose decision I am helping and the numbers that count as success."
+    },
+    {
+      "key": "Measure",
+      "text": "I do not trust a single method. I compare on the same data with the same metrics."
+    },
+    {
+      "key": "Protect",
+      "text": "Personal data is masked before it reaches a model, and logs never keep the original text."
+    }
+  ],
+  "fit": [
+    {
+      "need": "Designing and building AI agents",
+      "ask": "Tool calls, multi-step reasoning and workflows on LangGraph, connected to internal systems",
+      "evidence": [
+        "Designed a 10-node complaint-handling graph in LangGraph: input guardrail → scope check → classification → manual retrieval → evidence check → response",
+        "Added a verified-retrieval loop: if no evidence is found the query is rewritten and searched again (up to 2 times), then handed to a human",
+        "Implemented human-in-the-loop review: the graph stops with interrupt, and resumes after the handler corrects the category",
+        "Connected n8n webhook → FastAPI → LangGraph → LiteLLM → Ollama end to end to automate intake and the review queue"
+      ],
+      "source": "CityCare AI"
+    },
+    {
+      "need": "Verifying and evaluating agents",
+      "ask": "Scenario test sets and metrics for accuracy and stability, with an improvement cycle",
+      "evidence": [
+        "Split 185 held-out complaints by sentence template so that leakage is 0 (a random split would share 97 cases)",
+        "Error analysis on v1 → reinforced 6 weak subtypes → retrained v2: urgent recall rose from 0.797 to 0.966, confirmed with a McNemar test (p=0.0013)",
+        "Fixed the safety rules with 10 acceptance scenarios, 23 red-team attacks and 63 automated tests",
+        "Compared the LangGraph version with the earlier pipeline on 40 cases (status and category agreement 100%)"
+      ],
+      "source": "CityCare AI"
+    },
+    {
+      "need": "Data-driven problem definition and PoC",
+      "ask": "Analyze vague requirements and existing data, and frame them as something AI can solve",
+      "evidence": [
+        "Reframed 'classify complaints' as 'never miss an urgent complaint' and set urgent recall ≥ 0.95 as the first success criterion",
+        "Compared prompting, rules, RAG and few-shot first, calculated error cost, and decided on fine-tuning only when they fell short (decision record ADR-001)",
+        "Checked the real distribution with public data (3,450 Seoul complaints, 109 call-center FAQs), found about 30% of real complaints were out of scope, and added a scope-check path"
+      ],
+      "source": "CityCare AI"
+    },
+    {
+      "need": "Building the agent's knowledge base (RAG)",
+      "ask": "Document parsing, chunking, embedding, vector DB, and retrieval and answer quality evaluation",
+      "evidence": [
+        "Chunked 9 action manuals (Markdown and PDF) by clause and indexed them with bge-m3 embeddings and FAISS",
+        "Compared dense, BM25 (morphological analysis), RRF fusion and reranking on 41 questions, and adopted dense retrieval (Hit@1 1.0, MRR 1.0)",
+        "Confirmed Ragas Context Precision 0.965 / Recall 0.982, and a 1.0 refusal rate on unanswerable questions",
+        "Limited retrieval to the manual of the classified category to prevent answers without evidence"
+      ],
+      "source": "CityCare AI"
+    },
+    {
+      "need": "Building LLM datasets and managing quality",
+      "ask": "Pipelines that generate tuning datasets, with quality checks and review",
+      "evidence": [
+        "Turned 1,200 synthetic complaints into 1,130 instruction-format training examples, with augmentation, quality checks and human review of 30",
+        "Wrote 199 contrast examples for the subtypes where errors clustered; errors on weak subtypes fell from 41 to 17",
+        "Froze the test set by hash (MD5) to compare v1 and v2 under the same conditions, and set aside 8 suspected label errors"
+      ],
+      "source": "CityCare AI"
+    },
+    {
+      "need": "Model serving and on-premise deployment",
+      "ask": "Python backend serving, GPU performance tuning, operation including closed networks",
+      "evidence": [
+        "Merged the QLoRA adapter, quantized it to GGUF Q4_K_M (7.51GB → 2.33GB) and registered it in Ollama. Agreement with the unquantized model is 1.0, at 0.29s per case on GPU",
+        "Managed virtual keys, model permissions, rate limits, fallback and usage logs in one place with a LiteLLM gateway (Docker + PostgreSQL)",
+        "Built an authenticated, rate-limited API with FastAPI. The whole path runs on one PC without any external commercial LLM (1.12s average end to end)"
+      ],
+      "source": "CityCare AI · Minwon Mate"
+    },
+    {
+      "need": "Meeting public-sector security requirements",
+      "ask": "Bring new technology in safely under public security rules",
+      "evidence": [
+        "Masked phone numbers and names before they reach the model, and confirmed 0 leaks after masking",
+        "Re-checked prompt-injection and bypass text after normalization and blocked 22 of 23; the one miss is recorded as a limit",
+        "Audit logs keep only an HMAC-SHA256 fingerprint instead of the complaint text, and API keys are stored as hashes only",
+        "Prototyped a gateway that uses an OPA (Rego) policy to control what may go to an external LLM, by 4 levels of data sensitivity"
+      ],
+      "source": "CityCare AI · Minwon Mate · SovereignCity Trust Core"
+    },
+    {
+      "need": "Technical writing and communication",
+      "ask": "Design documents and analysis reports, and explaining results to non-developers",
+      "evidence": [
+        "Wrote a 21-page development document covering architecture, the reason for each technology, progress, evaluation results and limits",
+        "Recorded technical decisions as ADRs and the deployed model with a model card and checksum",
+        "Wrote down the numbers that missed their target (category F1 0.834 against 0.95) and the next steps, without hiding them"
+      ],
+      "source": "CityCare AI · M.S. (Software Analysis and Design)"
+    }
+  ],
+  "projects": [
+    {
+      "title": "CityCare AI",
+      "period": "2026.11",
+      "role": "Individual project · design, build, evaluation",
+      "summary": "A local AI intake service that tells a district-office handler the responsible department, the urgency and the manual evidence for a complaint",
+      "highlights": [
+        "Problem definition: treated 'never miss an urgent complaint' as the core requirement rather than 8-way classification, and set success criteria as numbers first",
+        "Comparison: prompting, RAG, fine-tuning and a hybrid on the same 185 test complaints (category Macro-F1 0.587 / 0.708 / 0.834 / 0.834). Adopted the hybrid, which had the fewest errors and a source on every answer",
+        "Fine-tuning: trained Qwen3-4B with QLoRA and raised urgent recall from 0.576 to 0.966. Whether v2 (199 contrast examples added) beats v1 was confirmed with a McNemar test (p=0.0013)",
+        "Agent: 10 LangGraph nodes for input guardrail → scope check → classification → manual retrieval → evidence check and re-search → human review (HITL) → audit log",
+        "Serving: GGUF quantization (2.33GB) → Ollama, a LiteLLM gateway, FastAPI and n8n intake automation, all on one PC. No external commercial LLM was used",
+        "Safety: 0 leaks after masking personal data, 22 of 23 red-team attacks blocked, and logs keep an HMAC fingerprint instead of the text",
+        "Remaining limits: category F1 0.834 (target 0.95) and urgency F1 0.887 (target 0.90) fall short. It is a course project built on 1,200 synthetic complaints, so it must be re-evaluated on real ones"
+      ],
+      "stack": ["Python", "LangGraph", "LangChain", "QLoRA (Unsloth)", "Qwen3-4B", "Ollama", "LiteLLM", "FastAPI", "FAISS", "bge-m3", "n8n", "Docker", "PostgreSQL", "pytest"],
+      "tags": ["AI", "Public sector", "RAG", "Agent"],
+      "metrics": [
+        { "value": "0.966", "label": "Urgent recall (target 0.95 met)" },
+        { "value": "0.834", "label": "Category Macro-F1 (base 0.519)" },
+        { "value": "100%", "label": "Answers with a cited clause" },
+        { "value": "1.12s", "label": "Average end-to-end response (p95 1.36s)" }
+      ],
+      "image": "",
+      "links": []
+    },
+    {
+      "title": "SovereignCity Trust Core",
+      "period": "2026.10 – 2026.11",
+      "role": "Design · prototype v0.4",
+      "summary": "A decision-support path for city officials that handles a question in order: sensitivity classification, official-evidence retrieval, human approval",
+      "highlights": [
+        "Gateway: classifies personal data in the question and attachments into 4 levels (PUBLIC, INTERNAL, SENSITIVE, RESTRICTED), and an OPA (Rego) policy sends it only to an allowed cloud, private or local model. Fallback is allowed inward only",
+        "Evidence retrieval: clearance filter → validity filter → scoring, so that expired laws and out-of-clearance documents are never cited. The score is a weighted sum of semantic 0.45, authority 0.20, temporal 0.20, jurisdiction 0.10 and quality 0.05",
+        "Human approval: every decision stops in a pending state with a LangGraph interrupt, and approvals are recorded in a SHA-256 chained ledger",
+        "Measured (synthetic corpus of 30 documents, 54 golden questions): Recall@5 0.991, 0 citations of expired or out-of-clearance documents, PII detection recall 1.0",
+        "Operations: Docker Compose and Kubernetes (NetworkPolicy, HPA) deployment, CI quality gates, 5 failure drills and OpenTelemetry metrics",
+        "Remaining work: all numbers are on synthetic data. Re-measuring on a real legal corpus, ID-based (OpenID4VP) signed approval and the local LLM path are still planned"
+      ],
+      "stack": ["Python", "FastAPI", "LangGraph", "OPA (Rego)", "PostgreSQL · pgvector", "BM25", "networkx", "Docker", "Kubernetes", "OpenTelemetry", "pytest"],
+      "tags": ["AI", "Public sector", "RAG", "Agent"],
+      "metrics": [
+        { "value": "0.991", "label": "Recall@5 (54 synthetic golden questions)" },
+        { "value": "0", "label": "Expired or out-of-clearance citations" },
+        { "value": "4 levels", "label": "Model routing by sensitivity" },
+        { "value": "55", "label": "Automated tests" }
+      ],
+      "image": "",
+      "links": []
+    },
+    {
+      "title": "Minwon Mate",
+      "period": "2026.11",
+      "role": "Solo design and build",
+      "summary": "An assistant where a language model on my own PC drafts a reply to a civil-complaint question",
+      "highlights": [
+        "Aims to compare answer quality across four setups (base model, RAG, fine-tuning, hybrid) using public Q&A data from the national e-People service",
+        "Masks phone numbers, resident registration numbers and email addresses before they reach the model, so personal data does not leave the PC",
+        "Streams the answer as it is written and shows response time and token count"
+      ],
+      "stack": ["FastAPI", "Ollama", "Qwen", "Python"],
+      "tags": ["AI", "Public sector"],
+      "metrics": [
+        { "value": "4", "label": "Answer setups compared" },
+        { "value": "3 types", "label": "Personal data masked automatically" }
+      ],
+      "image": "",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/JobCreation/minwon-mate" }
+      ]
+    }
+  ],
+  "album": [],
+  "links": [
+    {
+      "group": "Code and documents",
+      "items": [
+        { "label": "GitHub", "url": "https://github.com/JobCreation" },
+        { "label": "Minwon Mate repository", "url": "https://github.com/JobCreation/minwon-mate" },
+        { "label": "Portfolio document", "url": "https://drive.google.com/file/d/1z1Hl1P111E8960h9-jsFSwGgArNv9RBV/view" }
+      ]
+    },
+    {
+      "group": "Activities",
+      "items": [
+        { "label": "Research activity", "url": "https://blog.naver.com/we_are_youth/223818606133" },
+        { "label": "APEC Camp archive 26", "url": "https://thearts.arko.or.kr/apecamp/archive/26" },
+        { "label": "APEC Camp archive 27", "url": "https://thearts.arko.or.kr/apecamp/archive/27" },
+        { "label": "Litt.ly", "url": "https://litt.ly/0115" }
+      ]
+    }
+  ],
+  "labels": {},
+  "experience": [
+    {
+      "period": "2025 – present",
+      "title": "Writing",
+      "org": "",
+      "description": "",
+      "points": []
+    }
+  ],
+  "education": [
+    {
+      "period": "2014.03 – 2016.02",
+      "title": "Master's degree",
+      "org": "Seoul National University of Science and Technology",
+      "description": "Department of Software Analysis and Design"
+    },
+    {
+      "period": "2026.09 – 2026.11",
+      "title": "AI Agent Course for Urban Problem Solving",
+      "org": "University of Seoul",
+      "description": "Seoul Software Academy University+ · a hands-on course in generative AI, RAG, fine-tuning and agents. Built CityCare AI as the midterm project."
+    }
+  ],
+  "awards": [],
+  "skills": [
+    {
+      "group": "Agents · LLM",
+      "items": ["LangGraph (conditional edges, checkpointer, HITL)", "LangChain (LCEL, document splitting)", "QLoRA fine-tuning (Unsloth · PEFT)", "Prompt design · enforced JSON schema"]
+    },
+    {
+      "group": "RAG · Retrieval",
+      "items": ["bge-m3 embeddings · FAISS", "BM25 (Kiwi morphemes) · RRF · reranking", "Retrieval quality evaluation with Ragas"]
+    },
+    {
+      "group": "Evaluation · Data",
+      "items": ["scikit-learn metrics (Macro-F1, recall)", "Bootstrap CI · McNemar test", "Training data building · group split · augmentation", "PyTorch basics (tensors, autograd, TextCNN)"]
+    },
+    {
+      "group": "Serving · Infrastructure",
+      "items": ["Python · FastAPI", "Ollama (GGUF quantized models)", "LiteLLM gateway", "Docker Compose · PostgreSQL", "n8n workflow automation"]
+    },
+    {
+      "group": "Working tools",
+      "items": ["Step-by-step development with AI coding tools", "Automated tests with pytest", "ADRs · development log · model cards"]
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Agent design",
+      "summary": "I make the branches of a workflow and the points of human intervention visible as a graph.",
+      "evidence": ["10-step flow with LangGraph State, Nodes and conditional edges", "Verified-retrieval loop and interrupt/resume human review", "Connected to the intake channel with an n8n webhook"]
+    },
+    {
+      "title": "Evaluation and verification",
+      "summary": "I compare on the same data and metrics, and check whether a difference is chance.",
+      "evidence": ["Chose the design by comparing 4 approaches on 185 test cases", "Bootstrap confidence intervals · McNemar test", "Measured the noise band with 3 seeds (±0.104) and did not count differences inside it as improvement"]
+    },
+    {
+      "title": "Local serving and safety",
+      "summary": "I deploy end to end in a setup where data does not leave the machine.",
+      "evidence": ["QLoRA → GGUF → Ollama, LiteLLM gateway", "PII masking, injection blocking, HMAC audit log", "Confirmed that requests with no key, a wrong key or a disallowed model are refused"]
+    },
+    {
+      "title": "Problem definition and documentation",
+      "summary": "I turn requirements into metrics and write down decisions and limits.",
+      "evidence": ["Fixed 5 success criteria as numbers before development", "ADRs, model card, 21-page development document", "Used public data to check how synthetic data differs from the real distribution"]
+    }
+  ],
+  "process": [
+    { "title": "Define the problem", "when": "Before starting", "text": "I write down whose decision I am helping and what must not be missed, as success numbers." },
+    { "title": "Compare with a baseline", "when": "Design", "text": "I measure light methods such as prompting and RAG first, and move to heavier ones like fine-tuning only when they fall short." },
+    { "title": "Verify", "when": "Build", "text": "I check results with a held-out test set, statistical tests, red-teaming and automated tests." },
+    { "title": "Record", "when": "Wrap-up", "text": "I document the reasons for decisions, the measurements, the targets that were missed and the next steps." }
+  ],
+  "story": [
+    {
+      "chapter": "Act 1",
+      "period": "2026.09 – 2026.11",
+      "title": "Putting AI to work as a tool",
+      "org": "University of Seoul applied AI course",
+      "text": "I learned generative AI, RAG, fine-tuning and agents hands-on and built services that support civil-complaint work. I spent as much time measuring and recording as building."
+    }
+  ],
+  "contribution": [
+    { "title": "Designing and building work agents", "text": "I break an agency's workflow into steps and branches, build it as a LangGraph agent, and connect it to APIs, databases and documents." },
+    { "title": "Agent evaluation", "text": "I set scenario test sets and metrics first, then run the cycle of error analysis → reinforcement → re-evaluation." },
+    { "title": "RAG knowledge base and closed-network deployment", "text": "I build retrieval pipelines that answer from an agency's documents, and deploy them in a setup where data does not leave the network." },
+    { "title": "Communicating with the client", "text": "I put measurements and limits into words a non-developer can use, and deliver them as design documents and reports." }
+  ]
+}

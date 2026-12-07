@@ -7,13 +7,15 @@
   var CFG = window.PORTFOLIO_CONFIG;
   var API = "https://api.github.com/repos/" + CFG.owner + "/" + CFG.repo;
   var AUTH_PATH = "data/auth.json";
-  var CONTENT_PATH = "data/content.json";
+  var PATHS = { ko: "data/content.json", en: "data/content.en.json" }; // 언어별 내용 파일
+  var LANG_NAMES = { ko: "한국어", en: "English" };
   var KDF_ROUNDS = 600000;
 
   var token = null;       // 로그인 중에만 메모리와 sessionStorage(탭을 닫으면 사라짐)에 있다
   var content = null;     // 편집 중인 내용
   var dirty = false;
   var tab = "profile";
+  var lang = "ko";        // 지금 편집 중인 언어
   var previews = {};      // 방금 올린 사진의 미리보기 (사이트 반영 전에도 보이게)
   var pendingDeletes = {}; // 저장할 때 저장소에서 지울 사진 경로
 
@@ -29,6 +31,8 @@
       { key: "role", label: "직함" },
       { key: "tagline", label: "이름 위 작은 글씨" },
       { key: "headline", label: "한 줄 소개", type: "textarea", wide: true },
+      { key: "headlineMark", label: "한 줄 소개에서 형광펜으로 강조할 구절 (없으면 비움)", wide: true },
+      { key: "lede", label: "한 줄 소개 아래 짧은 설명 (첫 화면, 2줄 이내)", type: "textarea", wide: true, rows: 2 },
       { key: "bio", label: "소개 글 (빈 줄로 문단 구분)", type: "textarea", wide: true, rows: 7 },
       { key: "email", label: "이메일" },
       { key: "resumeUrl", label: "이력서 링크 (없으면 비움)" },
@@ -50,6 +54,12 @@
       { key: "metrics", label: "수치", type: "pairs", keys: ["value", "label"], hint: "한 줄에 하나:  값 | 설명", wide: true },
       { key: "links", label: "링크", type: "pairs", keys: ["label", "url"], hint: "한 줄에 하나:  이름 | 주소", wide: true },
     ] },
+    { key: "fit", label: "직무 적합성", kind: "list", title: "need", desc: "지원 공고의 요구사항과 내 근거를 한 줄씩 짝지어 보여 줍니다. 공고가 바뀌면 여기만 고칩니다.", fields: [
+      { key: "need", label: "공고가 요구하는 일" },
+      { key: "ask", label: "공고 표현 (짧게)" },
+      { key: "evidence", label: "내 근거", type: "lines", hint: "한 줄에 하나 (측정한 수치를 넣습니다)", wide: true, rows: 4 },
+      { key: "source", label: "근거 출처 (프로젝트 이름)", wide: true },
+    ] },
     { key: "capabilities", label: "핵심 역량", kind: "list", title: "title", desc: "잘하는 일과 그 근거를 짝지어 보여 줍니다. 3~4개가 보기 좋습니다.", fields: [
       { key: "title", label: "역량 이름" },
       { key: "summary", label: "한 줄 설명" },
@@ -63,6 +73,7 @@
     { key: "experience", label: "경력·활동", kind: "list", title: "title", fields: [
       { key: "period", label: "기간" }, { key: "title", label: "직무·활동" }, { key: "org", label: "소속", wide: true },
       { key: "description", label: "설명", type: "textarea", wide: true },
+      { key: "points", label: "세부 내용 (목록)", type: "lines", hint: "한 줄에 하나", wide: true, rows: 4 },
     ] },
     { key: "story", label: "커리어 스토리", kind: "list", title: "title", desc: "지금까지의 흐름을 이야기로 보여 줍니다.", fields: [
       { key: "chapter", label: "장 (예: 1막)" },
@@ -82,7 +93,17 @@
       { key: "group", label: "묶음 이름", wide: true },
       { key: "items", label: "기술", type: "lines", hint: "한 줄에 하나", wide: true },
     ] },
-    { key: "contribution", label: "기여하고 싶은 일", kind: "list", title: "title", desc: "입사 후 또는 앞으로 맡고 싶은 역할입니다.", fields: [
+    { key: "album", label: "앨범", kind: "list", title: "title", desc: "사진과 짧은 설명을 모아 보여 줍니다. 사진이 없는 항목은 사이트에 나오지 않습니다.", fields: [
+      { key: "image", label: "사진", type: "image", wide: true },
+      { key: "place", label: "장소·구분 (예: 서울 · 발표)" },
+      { key: "title", label: "제목" },
+      { key: "text", label: "설명", type: "textarea", wide: true },
+    ] },
+    { key: "links", label: "링크", kind: "list", title: "group", desc: "기사, 발표 자료, 활동 기록 같은 바깥 링크를 묶음별로 보여 줍니다.", fields: [
+      { key: "group", label: "묶음 이름 (예: 참여 프로젝트)", wide: true },
+      { key: "items", label: "링크", type: "pairs", keys: ["label", "url"], rows: 6, hint: "한 줄에 하나:  이름 | 주소", wide: true },
+    ] },
+    { key: "contribution", label: "기여할 수 있는 일", kind: "list", title: "title", desc: "입사 후 또는 앞으로 맡고 싶은 역할입니다.", fields: [
       { key: "title", label: "영역" },
       { key: "text", label: "설명", type: "textarea", wide: true },
     ] },
@@ -91,6 +112,18 @@
     ] },
     { key: "principles", label: "일하는 원칙", kind: "list", title: "key", desc: "소개 글 아래 짧은 원칙입니다. 단계별 흐름은 '업무 흐름'에 적습니다.", fields: [
       { key: "key", label: "키워드" }, { key: "text", label: "문장" },
+    ] },
+    { key: "labels", label: "섹션 제목·버튼 문구", kind: "object", desc: "메뉴와 섹션 제목, 버튼에 쓰이는 글입니다. 비워 두면 기본 문구가 나옵니다.", fields: [
+      { key: "about", label: "소개" }, { key: "fit", label: "직무 적합성" },
+      { key: "projects", label: "프로젝트" }, { key: "process", label: "일하는 방식" },
+      { key: "capabilities", label: "핵심 역량" }, { key: "skills", label: "보유 기술" },
+      { key: "experience", label: "경력·활동" }, { key: "education", label: "학력·교육" },
+      { key: "awards", label: "자격·수상" }, { key: "story", label: "커리어 스토리" },
+      { key: "album", label: "앨범" }, { key: "links", label: "링크" },
+      { key: "contribution", label: "기여할 수 있는 일" }, { key: "contact", label: "연락 (메뉴)" },
+      { key: "ctaFit", label: "첫 화면 버튼 1" }, { key: "ctaProjects", label: "첫 화면 버튼 2" },
+      { key: "ctaContact", label: "첫 화면 글자 링크" }, { key: "resume", label: "이력서 버튼" },
+      { key: "portfolio", label: "포트폴리오 버튼" }, { key: "all", label: "프로젝트 필터 '전체'" },
     ] },
   ];
 
@@ -272,14 +305,32 @@
   async function enter(t) {
     token = t;
     try { sessionStorage.setItem("pf-token", t); } catch (e) {}
-    var f = await getFile(CONTENT_PATH);
+    await loadContent();
+    $("gate").hidden = true; $("app").hidden = false;
+  }
+
+  // 지금 고른 언어의 내용 파일을 불러와 편집 화면을 다시 그린다
+  async function loadContent() {
+    var f = await getFile(PATHS[lang]);
     content = f ? JSON.parse(f.text) : {};
     SECTIONS.forEach(function (s) { if (content[s.key] == null) content[s.key] = s.kind === "list" ? [] : {}; });
     dirty = false; $("save").disabled = true; previews = {}; pendingDeletes = {};
-    $("view-site").href = CFG.siteUrl;
-    $("gate").hidden = true; $("app").hidden = false;
-    status("");
-    drawTabs(); drawPanel();
+    $("view-site").href = CFG.siteUrl + lang + "/";
+    status(f ? "" : LANG_NAMES[lang] + " 내용 파일이 아직 없습니다. 입력하고 저장하면 만들어집니다.");
+    drawLang(); drawTabs(); drawPanel();
+  }
+
+  function drawLang() {
+    $("lang").replaceChildren.apply($("lang"), Object.keys(PATHS).map(function (code) {
+      return h("button", { type: "button", "aria-pressed": String(code === lang), onclick: async function () {
+        if (code === lang) return;
+        if (dirty && !confirm("저장하지 않은 변경이 있습니다. 버리고 " + LANG_NAMES[code] + " 내용으로 바꿀까요?")) return;
+        var before = lang;
+        lang = code; status("불러오는 중…");
+        try { await loadContent(); }
+        catch (e) { lang = before; drawLang(); status("불러오기 실패: " + (e.status ? explain(e) : e.message), "err"); }
+      } }, LANG_NAMES[code]);
+    }));
   }
 
   function drawTabs() {
@@ -423,11 +474,22 @@
     btn.disabled = true; status("저장하는 중…");
     try {
       content.meta = { updatedAt: new Date().toISOString() };
-      await putFile(CONTENT_PATH, bytesToB64(enc.encode(JSON.stringify(content, null, 2) + "\n")), "관리자 페이지에서 내용 수정");
+      var saved = JSON.stringify(content, null, 2) + "\n";
+      await putFile(PATHS[lang], bytesToB64(enc.encode(saved)), "관리자 페이지에서 내용 수정 (" + lang + ")");
+      // 사진은 두 언어가 같이 쓴다. 어느 쪽에서든 아직 쓰는 사진은 지우지 않는다.
       var del = Object.keys(pendingDeletes); pendingDeletes = {};
-      for (var i = 0; i < del.length; i++) { try { await deleteFile(del[i]); } catch (e) {} }
+      var inUse = saved;
+      for (var code in PATHS) {
+        if (code === lang || !del.length) continue;
+        var other = await getFile(PATHS[code]).catch(function () { return null; });
+        if (other) inUse += other.text;
+      }
+      for (var i = 0; i < del.length; i++) {
+        if (inUse.indexOf(JSON.stringify(del[i])) >= 0) continue;
+        try { await deleteFile(del[i]); } catch (e) {}
+      }
       dirty = false;
-      waitForDeploy(content.meta.updatedAt);
+      waitForDeploy(content.meta.updatedAt, lang);
     } catch (e) {
       btn.disabled = false;
       status("저장 실패: " + (e.status ? explain(e) : e.message), "err");
@@ -435,13 +497,13 @@
   });
 
   // 저장한 내용이 실제 사이트에 올라올 때까지 확인한다 (보통 1분 안팎)
-  async function waitForDeploy(stamp) {
+  async function waitForDeploy(stamp, savedLang) {
     status("저장했습니다. 사이트에 반영되는 중… (약 1분)");
     for (var i = 0; i < 40; i++) {
       await sleep(6000);
-      if (dirty || !content || content.meta.updatedAt !== stamp) return;
+      if (dirty || !content || lang !== savedLang || content.meta.updatedAt !== stamp) return;
       try {
-        var r = await fetch(CFG.siteUrl + CONTENT_PATH + "?t=" + Date.now(), { cache: "no-store" });
+        var r = await fetch(CFG.siteUrl + PATHS[savedLang] + "?t=" + Date.now(), { cache: "no-store" });
         if (r.ok && ((await r.json()).meta || {}).updatedAt === stamp) return status("사이트에 반영되었습니다 ✓", "ok");
       } catch (e) {}
     }

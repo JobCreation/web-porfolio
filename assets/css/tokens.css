@@ -1,62 +1,47 @@
-/* 디자인 토큰 — DESIGN.md와 같은 값. 색은 여기서만 정의한다. */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
+/* 디자인 토큰 — DESIGN.md와 같은 값. 색은 여기서만 정의한다.
+   제목 나눔스퀘어 네오 ExtraBold + 본문 SUIT, 메인 포인트 형광 연두 + 서브 코랄(70:30). 밝은 화면만 제공한다. */
+@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css");
+
+@font-face {
+  font-family: "NanumSquareNeo";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/typeface-nanum-square-neo@0.0.6/woff2/NanumSquareNeoTTF-dEb.woff2") format("woff2");
+}
 
 :root {
-  --bg: #f3f5f9;
-  --surface: #ffffff;
-  --ink: #0e1530;
-  --muted: #56607a;
-  --line: #d9dee8;
-  --primary: #1d4ed8;
-  --primary-ink: #ffffff;
-  --primary-soft: #e4ebfd;
-  --accent: #d93a20;
-  --danger: #c02626;
+  --ink: #111111;
+  --paper: #ffffff;
+  --canvas: #f5f5f1;
+  --lime: #c7f26a;
+  --lime-soft: #eaf8c8;
+  --coral: #e74b51;
+  --coral-dark: #a72931;
+  --coral-soft: #fff0f0;
+  --muted: #626262;
+  --muted-on-ink: #b5b5b5;
+  --line: #dededa;
+
+  /* 예전 이름 (관리자 화면과 함께 쓴다) */
+  --bg: var(--paper);
+  --surface: var(--paper);
+  --primary: var(--ink);
+  --primary-ink: var(--paper);
+  --primary-soft: var(--lime-soft);
+  --accent: var(--coral);
+  --danger: var(--coral-dark);
   --ok: #14794a;
 
-  --font: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font: "SUIT", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "NanumSquareNeo", var(--font);
+  --mono: var(--font);
 
-  --r-sm: 4px;
-  --r-md: 10px;
+  --r-sm: 10px;
+  --r-md: 16px;
   --r-full: 999px;
-  --shadow: 0 1px 2px rgb(14 21 48 / 0.06), 0 12px 32px -12px rgb(14 21 48 / 0.18);
-  --wrap: 1120px;
+  --shadow: 0 1px 2px rgb(17 17 17 / 0.06), 0 12px 32px -12px rgb(17 17 17 / 0.18);
+  --wrap: 1200px;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a0f1e;
-    --surface: #121a30;
-    --ink: #e9edf7;
-    --muted: #9aa6c0;
-    --line: #24304d;
-    --primary: #8fb0ff;
-    --primary-ink: #0a0f1e;
-    --primary-soft: #18244a;
-    --accent: #ff7d61;
-    --danger: #ff8a8a;
-    --ok: #5fd39a;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0a0f1e;
-  --surface: #121a30;
-  --ink: #e9edf7;
-  --muted: #9aa6c0;
-  --line: #24304d;
-  --primary: #8fb0ff;
-  --primary-ink: #0a0f1e;
-  --primary-soft: #18244a;
-  --accent: #ff7d61;
-  --danger: #ff8a8a;
-  --ok: #5fd39a;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -72,37 +57,39 @@ body {
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: var(--r-sm); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
 
+/* 라벨(eyebrow): 영문 대문자, 굵게 */
 .label {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  min-height: 46px; padding: 0 20px;
-  border: 1px solid var(--ink); border-radius: var(--r-sm);
-  background: transparent; color: var(--ink);
-  font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
-  transition: background-color .15s, color .15s, border-color .15s;
+  min-height: 52px; padding: 0 22px;
+  border: 1.5px solid var(--ink); border-radius: var(--r-sm);
+  background: var(--paper); color: var(--ink);
+  font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+  transition: box-shadow .15s, background-color .15s;
 }
-.btn:hover { background: var(--ink); color: var(--bg); }
-.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
-.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.btn.quiet { border-color: var(--line); color: var(--muted); }
-.btn.quiet:hover { background: var(--primary-soft); color: var(--ink); border-color: var(--primary-soft); }
+.btn:hover, .btn:focus-visible { box-shadow: 0 0 0 3px var(--lime); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.quiet { border-color: var(--line); color: var(--ink); font-weight: 600; }
+.btn.quiet:hover { border-color: var(--ink); }
 .btn.danger { border-color: var(--line); color: var(--danger); }
-.btn.danger:hover { background: var(--danger); border-color: var(--danger); color: var(--surface); }
-.btn.small { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.btn.danger:hover { box-shadow: 0 0 0 3px var(--coral-soft); border-color: var(--danger); }
+.btn.small { min-height: 38px; padding: 0 14px; font-size: 13.5px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }

@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>관리자 | 포트폴리오</title>
-  <script>
-    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
@@ -50,6 +47,7 @@
   <div class="app" id="app" hidden>
     <header class="bar">
       <strong>포트폴리오 관리</strong>
+      <div class="langpick" id="lang" role="group" aria-label="편집할 언어"></div>
       <span class="status" id="status" role="status"></span>
       <a class="btn small quiet" id="view-site" target="_blank" rel="noopener">사이트 보기 ↗</a>
       <button class="btn small quiet" id="logout" type="button">로그아웃</button>

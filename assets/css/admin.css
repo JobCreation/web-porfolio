@@ -31,6 +31,14 @@ input:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset:
   padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--line);
 }
 .bar strong { font-weight: 800; letter-spacing: -0.02em; }
+/* 편집할 언어 고르기 */
+.langpick { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-full); }
+.langpick button {
+  padding: 5px 14px; border: 0; border-radius: var(--r-full); background: transparent;
+  font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+}
+.langpick button:hover { color: var(--ink); }
+.langpick button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .status { margin-left: auto; font-size: 13px; color: var(--muted); }
 .status.err { color: var(--danger); }
 .status.ok { color: var(--ok); }

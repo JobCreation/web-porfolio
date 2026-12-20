@@ -9,8 +9,8 @@
     "tagline": "Forward Deployed AI Engineer · 2026",
     "headline": "I turn vague field problems into data questions, and build verified AI systems to solve them.",
     "headlineMark": "verified AI systems",
-    "lede": "With a team, I built a weekly report that surfaces repeating nail combinations across Korean, US and Japanese accounts for OHORA's product planners. I built CityCare AI for district-office complaints alone, from design to deployment and evaluation. Both projects report numbers measured on the same test data, together with the targets that were missed.",
-    "bio": "I started as a developer building groupware solutions, then worked as a researcher on nationally funded projects with medical and chemical-safety data. I hold a master's degree in software analysis and design.\n\nIn December 2026, I worked with a team on a weekly nail-trend report and dashboard for OHORA's product planners. It counts the colour and design combinations that repeat across 275 posts from 146 Korean, US and Japanese accounts, then matches them against a 665-product catalogue to propose per-country set candidates. Most of the time went into deciding what to count before ranking anything.\n\nCityCare AI, built for district-office complaints, I designed, built and evaluated alone. I chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints, and I am building an on-premise setup with n8n, Ollama and Qdrant that never sends internal data to an external API.\n\nI do not take a model's answer on trust. I use AI coding agents every day, but I run and verify the generated code myself, and I write down the numbers that missed their target.",
+    "lede": "For OHORA's product planners, I worked with a team on a service that turns the week's most repeated colour and design combinations across Korean, US and Japanese accounts into a 3-page report, with the source posts and product candidates attached. I built CityCare AI for district-office complaints alone, from design to deployment and evaluation. Both projects report numbers measured on the same test data, together with the targets that were missed.",
+    "bio": "I started as a developer building groupware solutions, then worked as a researcher on nationally funded projects with medical and chemical-safety data. I hold a master's degree in software analysis and design.\n\nIn December 2026, four of us built Nail Trend Studio for OHORA's product planners. I owned the metric design and the report and dashboard screens. Each week it collects 1,099 posts from 229 Korean, US and Japanese accounts and shows that the week's top combination is pink × glitter (59 accounts, 25.8%), with the source posts attached. Most of the time went into deciding what to count before ranking anything.\n\nCityCare AI, built for district-office complaints, I designed, built and evaluated alone. I chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints, and I am building an on-premise setup with n8n, Ollama and Qdrant that never sends internal data to an external API.\n\nI do not take a model's answer on trust. I use AI coding agents every day, but I run and verify the generated code myself, and I write down the numbers that missed their target.",
     "photo": "uploads/1795733829313-ll6tz4.jpg",
     "email": "seungwoo489@gmail.com",
     "resumeUrl": "",
@@ -46,20 +46,20 @@
   },
   "stats": [
     {
-      "value": "275",
-      "label": "Korean, US and Japanese posts (12.14–15 · 146 accounts)"
+      "value": "229",
+      "label": "Korean, US and Japanese accounts (12.9–15 · 1,099 posts)"
     },
     {
-      "value": "36.3%",
-      "label": "Accounts posting the top combination, pink × glitter (53/146)"
+      "value": "59",
+      "label": "Accounts posting pink × glitter (25.8%)"
     },
     {
-      "value": "665",
-      "label": "Products used to cross-validate image tagging"
+      "value": "3",
+      "label": "Pages in the weekly report (141 at first)"
     },
     {
       "value": "0.966",
-      "label": "Urgent recall in the complaint agent (base 0.576 · 185 test cases)"
+      "label": "Urgent recall in the complaint agent (base 0.576)"
     }
   ],
   "principles": [
@@ -78,24 +78,24 @@
   ],
   "fit": [
     {
-      "need": "Collecting and aggregating social trend data",
-      "ask": "Instagram API collection, tagging and a weekly aggregation pipeline",
+      "need": "Turning trend data into decisions someone can act on",
+      "ask": "Converting a vague ask into numbers and counting rules a planner can use in a Monday meeting",
       "evidence": [
-        "Collected 3,408 posts from 294 Korean, US and Japanese accounts; 33.2% hid likes, so post counts and posting-account counts are reported separately",
-        "Applied the posting-date filter before ranking, so a post from another week cannot surface as this week's number one",
-        "Instead of stacking the top colour and the top design, count only combinations observed together in the same post",
-        "Connected 01:00 daily collection → Monday weekly processing → link delivery in n8n, resuming one hour after a rate limit"
+        "The automated report ran 141 pages and nobody read it. I cut it to the three questions the meeting needs, moved the individual posts to the dashboard, and kept the report to 3 pages",
+        "Post counts and posting-account counts are reported separately: pink had 103 posts from 74 accounts, beige 104 posts from 70, so the ranking changes with what you count",
+        "The most-liked reel ranked 29th on engagement rate. When the denominator (views or followers) changes, the ranking flips, so every metric states its denominator",
+        "A regression on 381 consecutive observations gave no evidence that a high-performing account rises further (odds ratio 0.92, 95% CI 0.54–1.02), so I held the call and did not label it a spike"
       ],
       "source": "Nail_Trend"
     },
     {
-      "need": "Comparing image and text tagging models",
-      "ask": "Human review criteria, classification experiments and metric interpretation",
+      "need": "Turning metrics into a screen the planner actually uses",
+      "ask": "Report and dashboard design, information structure and click-path checks",
       "evidence": [
-        "Organised the tag schema into 6 axes and 60 values, and justified multi-label tagging from prior studies and real cases",
-        "Compared image classifiers on 665 products with 5-fold cross-validation: design micro F1 38.9% for MobileNetV2, 44.2% for DINOv2",
-        "Across GLM prompts v5→v6, design F1 moved 40.8%→43.0% while colour F1 moved 63.9%→63.1%, so no single number was claimed as improvement",
-        "Separated exact agreement on both axes (9.5%) from at-least-one agreement (57.1%) to tell candidate search apart from automatic confirmation"
+        "Split the roles of the report and the dashboard: pick candidates from the report in the morning, then open per-country rankings and source posts in the dashboard during the meeting",
+        "The first question after seeing the number one is the gap to number two, so I moved the ranking table directly under the lead combination",
+        "Found that scrolling to the chart made the ranking disappear, so I placed the ranking next to the chart",
+        "Checked the path from 12 Christmas posts in the Japan report to 4 reels to one video in a clickable prototype"
       ],
       "source": "Nail_Trend"
     },
@@ -181,26 +181,25 @@
     {
       "title": "Nail_Trend",
       "period": "2026.12",
-      "role": "Elice ABA cohort 3 · team project",
-      "summary": "A system that turns repeating nail combinations across Korean, US and Japanese accounts into a weekly report, and matches them against OHORA's product catalogue to propose per-country nail-set candidates",
+      "role": "Elice ABA cohort 3 · metrics and screens (team project)",
+      "summary": "Every Monday, a 3-page report of the colour and design combinations that showed up most across Korean, US and Japanese nail accounts, with the source posts and OHORA product candidates",
       "highlights": [
-        "Problem definition: what to count turned out to be harder than ranking. A number-one combination is only usable when the source posts, the counting unit and the next verification can be traced",
-        "Counting rules: the period filter runs before ranking, and the top colour and top design are never glued together — only combinations observed in the same post are counted. In the 12.14–15 sample the leader is pink × glitter, 53 of 146 accounts (36.3%)",
-        "Tagging comparison: text rules, caption LLMs and image models were evaluated separately. On 665 products with 5-fold cross-validation, design micro F1 was 38.9% for MobileNetV2 and 44.2% for DINOv2; GLM prompt v6 reached design 43.0% and colour 63.9%",
-        "Automation: n8n runs 01:00 daily collection, Monday weekly processing and Discord/email link delivery. Rate limits resume after an hour; other failures raise a Discord alert",
-        "Product link: per-country top combinations are matched against colour and design tags in the catalogue to narrow candidates. Because that proves neither image identity nor actual use, every card is labelled a planning hypothesis",
-        "Remaining limits: exact agreement on both axes is 9.5%, too low for automatic tag confirmation. No sales or conversion data exists, so the wording avoids reading as revenue prediction, and evidence for one unattended run is still missing"
+        "Why we built it: a product planner has to decide each week what to shoot and which products to pair, but scrolling Instagram makes it impossible to say how many accounts actually posted a look. So we built a report that traces back to the source posts",
+        "What I owned: the metric design and the report and dashboard screens, together with the team lead. Collection and delivery automation, and nail classification and model evaluation, were owned by teammates",
+        "Result: for 9–15 December we collected 1,099 posts from 229 Korean, US and Japanese accounts. The top combination was pink × glitter, posted by 59 of 229 accounts (25.8%), 12 accounts ahead of second place",
+        "A report someone reads: the automated report ran 141 pages and nobody finished it. We kept only the three questions the meeting needs — what was everywhere, how countries differ, which product to test — in 3 pages, and moved individual posts to the dashboard",
+        "Sceptical about the numbers: the most-liked reel ranked 29th on engagement rate. When the denominator changes the ranking flips, so post counts, account counts, absolute reactions and rates are shown side by side. A regression on 381 pairs also gave no evidence that a high-performing account rises further (odds ratio 0.92), so the spike call was held",
+        "Remaining limits: sales and conversion were not measured, automatic tag confirmation still fails (33 glitter products in the catalogue versus 276 predicted), and 3 months of data are needed. The 4-week pilot targets — on-time delivery, 30% less prep time — are targets, not results"
       ],
       "stack": [
         "Python",
+        "pandas",
         "Instagram Graph API",
         "n8n",
-        "GLM",
-        "DINOv2",
-        "MobileNetV2",
-        "scikit-learn",
         "Next.js",
-        "Google Sheets"
+        "Google Sheets",
+        "scikit-learn",
+        "Regression"
       ],
       "tags": [
         "AI",
@@ -208,38 +207,37 @@
       ],
       "metrics": [
         {
-          "value": "275",
-          "label": "Posts (12.14–15 · 146 accounts)"
+          "value": "229",
+          "label": "Korean, US and Japanese accounts"
         },
         {
-          "value": "36.3%",
-          "label": "Accounts posting pink × glitter"
+          "value": "1,099",
+          "label": "Weekly posts (12.9–15)"
         },
         {
-          "value": "665",
-          "label": "Products in image cross-validation"
+          "value": "59",
+          "label": "Accounts posting pink × glitter (25.8%)"
         },
         {
-          "value": "9.5%",
-          "label": "Exact agreement on both axes (limit)"
+          "value": "3",
+          "label": "Pages in the weekly report (141 at first)"
         }
       ],
-      "image": "",
+      "image": "uploads/nail-trend-flow.png",
       "links": []
     },
     {
       "title": "CityCare AI",
       "period": "2026.11",
-      "role": "Individual project · design, build, evaluation",
-      "summary": "A local AI intake service that tells a district-office handler the responsible department, the urgency and the manual evidence for a complaint",
+      "role": "Individual project · design to deployment",
+      "summary": "An AI program that shows a district-office handler the responsible department, the urgency and the manual clause for a complaint on one screen. It runs on a single PC with no external AI.",
       "highlights": [
-        "Problem definition: treated 'never miss an urgent complaint' as the core requirement rather than 8-way classification, and set success criteria as numbers first",
-        "Comparison: prompting, RAG, fine-tuning and a hybrid on the same 185 test complaints (category Macro-F1 0.587 / 0.708 / 0.834 / 0.834). Adopted the hybrid, which had the fewest errors and a source on every answer",
-        "Fine-tuning: trained Qwen3-4B with QLoRA and raised urgent recall from 0.576 to 0.966. Whether v2 (199 contrast examples added) beats v1 (0.797) was confirmed with a McNemar test (p=0.0013)",
-        "Agent: 10 LangGraph nodes for input guardrail → scope check → classification → manual retrieval → evidence check and re-search → human review (HITL) → audit log",
-        "Serving: GGUF quantization (2.33GB) → Ollama, a LiteLLM gateway, FastAPI and n8n intake automation, all on one PC. No external commercial LLM was used",
-        "Safety: 0 leaks after masking personal data, 22 of 23 red-team attacks blocked, and logs keep an HMAC fingerprint instead of the text",
-        "Remaining limits: category F1 0.834 (target 0.95) and urgency F1 0.887 (target 0.90) fall short. It is a course project built on 1,200 synthetic complaints, so it must be re-evaluated on real ones"
+        "What changed: the brief looked like 'classify complaints into 8 categories', but what mattered to the handler was never missing an urgent one. So the success criterion became urgent recall of at least 0.95",
+        "How it works: check for unsafe requests → decide whether it is in scope → classify the category → find the manual clause → re-search with a rewritten query when no evidence is found → hand it to a person when it is ambiguous",
+        "Why we trained a model at all: we compared lighter options (prompting, retrieval, examples) on the same 185 test complaints first, and only trained a small model (Qwen3-4B) when they fell short. Urgent recall rose from 0.576 to 0.966",
+        "Verification without overselling: test and training questions were split so they do not overlap (a random split would share 97 cases), and the gain was checked with a McNemar test (p=0.0013)",
+        "Public-sector conditions: names and phone numbers are masked before anything reaches the model (0 leaks), 22 of 23 malicious requests were blocked, and logs keep a fingerprint instead of the text. It answers in 1.12s per case on one PC with no external commercial AI",
+        "Remaining limits: category accuracy (F1 0.834) fell short of the 0.95 target. It is a course project built on 1,200 synthetic complaints, so it must be tested on real complaints"
       ],
       "stack": [
         "Python",
@@ -265,11 +263,11 @@
       "metrics": [
         {
           "value": "0.966",
-          "label": "Urgent recall (target 0.95 met)"
+          "label": "Urgent complaints caught (target 0.95 met)"
         },
         {
           "value": "0.834",
-          "label": "Category Macro-F1 (base 0.519)"
+          "label": "Category accuracy (target 0.95 missed)"
         },
         {
           "value": "100%",
@@ -277,7 +275,7 @@
         },
         {
           "value": "1.12s",
-          "label": "Average end-to-end response (p95 1.36s)"
+          "label": "Per complaint, on one PC"
         }
       ],
       "image": "",
@@ -648,8 +646,8 @@
       "summary": "I decide what to count and what the denominator is before anything is ranked.",
       "evidence": [
         "Period filter applied before ranking",
-        "Post counts kept apart from posting-account counts (beige 104 posts·70 accounts, pink 103·74)",
-        "Showed a case where the most-liked reel ranked fifth on engagement rate"
+        "Post counts and posting-account counts always shown together",
+        "The most-liked reel ranked 29th on engagement rate — every metric states its denominator"
       ]
     },
     {

@@ -13,7 +13,8 @@
       about: "소개", fit: "직무 적합성", projects: "프로젝트", process: "일하는 방식", capabilities: "핵심 역량",
       skills: "보유 기술", experience: "경력·활동", education: "학력·교육", awards: "자격·수상", story: "커리어 스토리",
       album: "앨범", links: "링크", contribution: "기여할 수 있는 일", contact: "연락",
-      ctaFit: "직무 적합성 보기", ctaProjects: "프로젝트 보기", ctaContact: "연락하기",
+      ctaFit: "직무 적합성 보기", ctaProjects: "대표 프로젝트 보기", ctaContact: "연락하기",
+      featured: "대표 프로젝트",
       resume: "이력서", portfolio: "포트폴리오", all: "전체", photo: "사진", screen: "화면", site: "포트폴리오",
       contactLine: "함께 만들 일이 있다면 편하게 연락 주세요.", navLabel: "섹션 이동", langLabel: "언어 선택",
       loadError: "내용을 불러오지 못했습니다. 파일을 직접 연 경우에는 run.bat 으로 실행해 주세요.",
@@ -22,7 +23,8 @@
       about: "About", fit: "Role Fit", projects: "Projects", process: "How I Work", capabilities: "Strengths",
       skills: "Skills", experience: "Experience", education: "Education", awards: "Certificates", story: "Career Story",
       album: "Album", links: "Links", contribution: "What I Can Contribute", contact: "Contact",
-      ctaFit: "See role fit", ctaProjects: "See projects", ctaContact: "Contact",
+      ctaFit: "See role fit", ctaProjects: "See featured project", ctaContact: "Contact",
+      featured: "Featured project",
       resume: "Resume", portfolio: "Portfolio", all: "All", photo: "photo", screen: "screenshot", site: "Portfolio",
       contactLine: "If there is something to build together, please get in touch.", navLabel: "Sections", langLabel: "Language",
       loadError: "Could not load the content. If you opened the file directly, start it with run.bat instead.",
@@ -194,7 +196,7 @@
     function draw() {
       list.replaceChildren.apply(list, all.filter(function (p) {
         return !current || (p.tags || []).indexOf(current) >= 0;
-      }).map(card));
+      }).map(function (p, i) { return card(p, i === 0 && !current); }));
       bar.querySelectorAll("button").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.dataset.tag === current));
       });
@@ -211,11 +213,13 @@
     return h("div", null, bar.children.length ? bar : null, list);
   }
 
-  function card(p) {
-    return h("article", { class: "project" },
+  function card(p, main) {
+    return h("article", { class: "project" + (main ? " main" : "") },
       p.image && h("img", { src: asset(p.image), alt: p.title + " " + t("screen"), loading: "lazy" }),
       h("div", { class: "body" },
-        h("div", { class: "label" }, [p.period, p.role].filter(Boolean).join("  ·  ")),
+        h("div", { class: "label" },
+          main ? h("span", { class: "badge" }, t("featured")) : null,
+          [p.period, p.role].filter(Boolean).join("  ·  ")),
         h("h3", null, p.title),
         p.summary && h("p", { class: "summary" }, p.summary),
         bullets(p.highlights),

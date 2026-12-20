@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-20T10:07:23.927Z"
+    "updatedAt": "2026-12-20T10:11:18.174Z"
   },
   "profile": {
     "name": "박승우",
@@ -385,7 +385,20 @@
       "links": []
     }
   ],
-  "album": [],
+  "album": [
+    {
+      "image": "uploads/1797761335057-wjubgp.jpg",
+      "place": "프로젝트 결과",
+      "title": "네일트랜드 개발 구성도",
+      "text": ""
+    },
+    {
+      "image": "uploads/1797761405385-1zc7rz.jpg",
+      "place": "프로젝트 결과",
+      "title": "CityCare 개발 구성도",
+      "text": ""
+    }
+  ],
   "links": [
     {
       "group": "코드·자료",

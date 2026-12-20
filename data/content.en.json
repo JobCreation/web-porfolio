@@ -1,22 +1,20 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T11:35:30.000Z"
+    "updatedAt": "2026-12-20T00:00:00.000Z"
   },
   "profile": {
     "name": "Seungwoo Park",
     "nameEn": "PARK SEUNGWOO",
     "role": "AI Engineer (FDE)",
     "tagline": "Forward Deployed AI Engineer · 2026",
-    "headline": "I turn vague field problems into data questions, and build verified AI agents to solve them.",
-    "headlineMark": "verified AI agents",
-    "lede": "I built LangGraph agents, RAG and fine-tuning end to end in a local environment for public civil-complaint work. I report numbers measured on the same test set, together with the limits that remain.",
-    "bio": "I started as a developer building groupware solutions, then worked as a researcher on nationally funded projects with medical and chemical-safety data, connecting field data to systems. I hold a master's degree in software analysis and design.\n\nToday I turn repetitive field work into agent workflows on local LLMs. I am building an on-premise AI workflow with n8n, Ollama and Qdrant that never sends internal data to an external API. In CityCare AI, built for district-office complaint work, I chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints.\n\nAs an AI coach for POSCO's AX corporate training, I assess employees' project ideas for technical feasibility. My strength is turning the work of different job roles into concrete problems that can be automated.\n\nI do not take a model's answer on trust. I use AI coding agents such as Claude Code every day, but I run and verify the generated code myself, and I write down the numbers that missed their target.",
+    "headline": "I turn vague field problems into data questions, and build verified AI systems to solve them.",
+    "headlineMark": "verified AI systems",
+    "lede": "With a team, I built a weekly report that surfaces repeating nail combinations across Korean, US and Japanese accounts for OHORA's product planners. I built CityCare AI for district-office complaints alone, from design to deployment and evaluation. Both projects report numbers measured on the same test data, together with the targets that were missed.",
+    "bio": "I started as a developer building groupware solutions, then worked as a researcher on nationally funded projects with medical and chemical-safety data. I hold a master's degree in software analysis and design.\n\nIn December 2026, I worked with a team on a weekly nail-trend report and dashboard for OHORA's product planners. It counts the colour and design combinations that repeat across 275 posts from 146 Korean, US and Japanese accounts, then matches them against a 665-product catalogue to propose per-country set candidates. Most of the time went into deciding what to count before ranking anything.\n\nCityCare AI, built for district-office complaints, I designed, built and evaluated alone. I chose the design by comparing prompting, RAG, fine-tuning and a hybrid on the same 185 held-out complaints, and I am building an on-premise setup with n8n, Ollama and Qdrant that never sends internal data to an external API.\n\nI do not take a model's answer on trust. I use AI coding agents every day, but I run and verify the generated code myself, and I write down the numbers that missed their target.",
     "photo": "uploads/1795733829313-ll6tz4.jpg",
     "email": "seungwoo489@gmail.com",
     "resumeUrl": "",
-    "portfolioUrl": "",
-    "phone": "010-8259-7188",
-    "contactLine": "If you have a public-sector problem to solve with data and agents, please get in touch.",
+    "contactLine": "If you have a field problem to solve with data and AI, please get in touch.",
     "links": [
       {
         "label": "Research activity",
@@ -42,41 +40,65 @@
         "label": "GitHub",
         "url": "https://github.com/JobCreation"
       }
-    ]
+    ],
+    "portfolioUrl": "",
+    "phone": "010-8259-7188"
   },
   "stats": [
     {
+      "value": "275 posts",
+      "label": "Korean, US and Japanese accounts (12.14–15 · 146 accounts)"
+    },
+    {
+      "value": "36.3%",
+      "label": "Accounts posting the top combination, pink × glitter (53/146)"
+    },
+    {
+      "value": "665",
+      "label": "Products used to cross-validate image tagging"
+    },
+    {
       "value": "0.966",
-      "label": "Recall on urgent complaints (up from 0.576 for the base model, 185 test cases)"
-    },
-    {
-      "value": "100%",
-      "label": "Answers that cite a clause from the manual"
-    },
-    {
-      "value": "22 / 23",
-      "label": "Prompt-injection and bypass attacks blocked (0 normal complaints blocked)"
-    },
-    {
-      "value": "63",
-      "label": "Automated tests passing (pipeline, guardrails, graph)"
+      "label": "Urgent recall in the complaint agent (base 0.576 · 185 test cases)"
     }
   ],
   "principles": [
     {
       "key": "Define",
-      "text": "Before building, I write down whose decision I am helping and the numbers that count as success."
+      "text": "Before building, I write down whose decision I am helping, what must not be missed, and the numbers that count as success."
     },
     {
       "key": "Measure",
-      "text": "I do not trust a single method. I compare on the same data with the same metrics."
+      "text": "I compare on the same data with the same metrics, and check whether a difference is chance."
     },
     {
       "key": "Protect",
-      "text": "Personal data is masked before it reaches a model, and logs never keep the original text."
+      "text": "Personal data is masked before it reaches a model, and logs keep a fingerprint instead of the original text."
     }
   ],
   "fit": [
+    {
+      "need": "Collecting and aggregating social trend data",
+      "ask": "Instagram API collection, tagging and a weekly aggregation pipeline",
+      "evidence": [
+        "Collected 3,408 posts from 294 Korean, US and Japanese accounts; 33.2% hid likes, so post counts and posting-account counts are reported separately",
+        "Applied the posting-date filter before ranking, so a post from another week cannot surface as this week's number one",
+        "Instead of stacking the top colour and the top design, count only combinations observed together in the same post",
+        "Connected 01:00 daily collection → Monday weekly processing → link delivery in n8n, resuming one hour after a rate limit"
+      ],
+      "source": "Nail_Trend"
+    },
+    {
+      "need": "Comparing image and text tagging models",
+      "ask": "Human review criteria, classification experiments and metric interpretation",
+      "evidence": [
+        "Organised the tag schema into 6 axes and 60 values, and justified multi-label tagging from prior studies and real cases",
+        "Compared image classifiers on 665 products with 5-fold cross-validation: design micro F1 38.9% for MobileNetV2, 44.2% for DINOv2",
+        "Across GLM prompts v5→v6, design F1 moved 40.8%→43.0% while colour F1 moved 63.9%→63.1%, so no single number was claimed as improvement",
+        "Separated exact agreement on both axes (9.5%) from at-least-one agreement (57.1%) to tell candidate search apart from automatic confirmation"
+      ],
+      "source": "Nail_Trend"
+    },
     {
       "need": "Designing and building AI agents",
       "ask": "Tool calls, multi-step reasoning and workflows on LangGraph, connected to internal systems",
@@ -122,16 +144,6 @@
       "source": "CityCare AI"
     },
     {
-      "need": "Building LLM datasets and managing quality",
-      "ask": "Pipelines that generate tuning datasets, with quality checks and review",
-      "evidence": [
-        "Turned 1,200 synthetic complaints into 1,130 instruction-format training examples, with augmentation, quality checks and human review of 30",
-        "Wrote 199 contrast examples for the subtypes where errors clustered; errors on weak subtypes fell from 41 to 17",
-        "Froze the test set by hash (MD5) to compare v1 and v2 under the same conditions, and set aside 8 suspected label errors"
-      ],
-      "source": "CityCare AI"
-    },
-    {
       "need": "Model serving and on-premise deployment",
       "ask": "Python backend serving, GPU performance tuning, operation including closed networks",
       "evidence": [
@@ -167,6 +179,55 @@
   ],
   "projects": [
     {
+      "title": "Nail_Trend",
+      "period": "2026.12",
+      "role": "Elice ABA cohort 3 · team project",
+      "summary": "A system that turns repeating nail combinations across Korean, US and Japanese accounts into a weekly report, and matches them against OHORA's product catalogue to propose per-country nail-set candidates",
+      "highlights": [
+        "Problem definition: what to count turned out to be harder than ranking. A number-one combination is only usable when the source posts, the counting unit and the next verification can be traced",
+        "Counting rules: the period filter runs before ranking, and the top colour and top design are never glued together — only combinations observed in the same post are counted. In the 12.14–15 sample the leader is pink × glitter, 53 of 146 accounts (36.3%)",
+        "Tagging comparison: text rules, caption LLMs and image models were evaluated separately. On 665 products with 5-fold cross-validation, design micro F1 was 38.9% for MobileNetV2 and 44.2% for DINOv2; GLM prompt v6 reached design 43.0% and colour 63.9%",
+        "Automation: n8n runs 01:00 daily collection, Monday weekly processing and Discord/email link delivery. Rate limits resume after an hour; other failures raise a Discord alert",
+        "Product link: per-country top combinations are matched against colour and design tags in the catalogue to narrow candidates. Because that proves neither image identity nor actual use, every card is labelled a planning hypothesis",
+        "Remaining limits: exact agreement on both axes is 9.5%, too low for automatic tag confirmation. No sales or conversion data exists, so the wording avoids reading as revenue prediction, and evidence for one unattended run is still missing"
+      ],
+      "stack": [
+        "Python",
+        "Instagram Graph API",
+        "n8n",
+        "GLM",
+        "DINOv2",
+        "MobileNetV2",
+        "scikit-learn",
+        "Next.js",
+        "Google Sheets"
+      ],
+      "tags": [
+        "AI",
+        "Data"
+      ],
+      "metrics": [
+        {
+          "value": "275",
+          "label": "Posts (12.14–15 · 146 accounts)"
+        },
+        {
+          "value": "36.3%",
+          "label": "Accounts posting pink × glitter"
+        },
+        {
+          "value": "665",
+          "label": "Products in image cross-validation"
+        },
+        {
+          "value": "9.5%",
+          "label": "Exact agreement on both axes (limit)"
+        }
+      ],
+      "image": "",
+      "links": []
+    },
+    {
       "title": "CityCare AI",
       "period": "2026.11",
       "role": "Individual project · design, build, evaluation",
@@ -174,7 +235,7 @@
       "highlights": [
         "Problem definition: treated 'never miss an urgent complaint' as the core requirement rather than 8-way classification, and set success criteria as numbers first",
         "Comparison: prompting, RAG, fine-tuning and a hybrid on the same 185 test complaints (category Macro-F1 0.587 / 0.708 / 0.834 / 0.834). Adopted the hybrid, which had the fewest errors and a source on every answer",
-        "Fine-tuning: trained Qwen3-4B with QLoRA and raised urgent recall from 0.576 to 0.966. Whether v2 (199 contrast examples added) beats v1 was confirmed with a McNemar test (p=0.0013)",
+        "Fine-tuning: trained Qwen3-4B with QLoRA and raised urgent recall from 0.576 to 0.966. Whether v2 (199 contrast examples added) beats v1 (0.797) was confirmed with a McNemar test (p=0.0013)",
         "Agent: 10 LangGraph nodes for input guardrail → scope check → classification → manual retrieval → evidence check and re-search → human review (HITL) → audit log",
         "Serving: GGUF quantization (2.33GB) → Ollama, a LiteLLM gateway, FastAPI and n8n intake automation, all on one PC. No external commercial LLM was used",
         "Safety: 0 leaks after masking personal data, 22 of 23 red-team attacks blocked, and logs keep an HMAC fingerprint instead of the text",
@@ -199,7 +260,6 @@
       "tags": [
         "AI",
         "Public sector",
-        "RAG",
         "Agent"
       ],
       "metrics": [
@@ -252,7 +312,6 @@
       "tags": [
         "AI",
         "Public sector",
-        "RAG",
         "Agent"
       ],
       "metrics": [
@@ -296,7 +355,6 @@
       ],
       "tags": [
         "AI",
-        "RAG",
         "Agent"
       ],
       "metrics": [],
@@ -514,7 +572,7 @@
       "org": "Korea Invention Promotion Association"
     },
     {
-      "date": "",
+      "date": "2023",
       "title": "Research Administration Training, basic course",
       "org": "KEIT"
     }
@@ -539,10 +597,18 @@
       ]
     },
     {
+      "group": "Collection · Tagging",
+      "items": [
+        "Instagram Graph API collection · rate-limit handling",
+        "Comparing rule, LLM and image-model tagging",
+        "Tag schema and review criteria design"
+      ]
+    },
+    {
       "group": "Evaluation · Data",
       "items": [
         "scikit-learn metrics (Macro-F1, recall)",
-        "Bootstrap CI · McNemar test",
+        "5-fold cross-validation · bootstrap CI · McNemar test",
         "Training data building · group split · augmentation",
         "Preprocessing and analysis of medical and chemical-safety data",
         "PyTorch basics (tensors, autograd, TextCNN)"
@@ -556,7 +622,7 @@
         "LiteLLM gateway",
         "Docker Compose · PostgreSQL",
         "On-premise AI stack setup",
-        "Azure fundamentals (DP-900)"
+        "Vercel · Supabase basics"
       ]
     },
     {
@@ -578,12 +644,12 @@
   ],
   "capabilities": [
     {
-      "title": "Agent design",
-      "summary": "I make the branches of a workflow and the points of human intervention visible as a graph.",
+      "title": "Counting rules",
+      "summary": "I decide what to count and what the denominator is before anything is ranked.",
       "evidence": [
-        "10-step flow with LangGraph State, Nodes and conditional edges",
-        "Verified-retrieval loop and interrupt/resume human review",
-        "Connected to the intake channel with an n8n webhook"
+        "Period filter applied before ranking",
+        "Post counts kept apart from posting-account counts (beige 104 posts·70 accounts, pink 103·74)",
+        "Showed a case where the most-liked reel ranked fifth on engagement rate"
       ]
     },
     {
@@ -591,8 +657,17 @@
       "summary": "I compare on the same data and metrics, and check whether a difference is chance.",
       "evidence": [
         "Chose the design by comparing 4 approaches on 185 test cases",
-        "Bootstrap confidence intervals · McNemar test",
-        "Measured the noise band with 3 seeds (±0.104) and did not count differences inside it as improvement"
+        "5-fold cross-validation on 665 products, with axis-level and exact agreement separated",
+        "Bootstrap confidence intervals, McNemar test, noise band measured with 3 seeds (±0.104)"
+      ]
+    },
+    {
+      "title": "Agent design",
+      "summary": "I make the branches of a workflow and the points of human intervention visible as a graph.",
+      "evidence": [
+        "10-step flow with LangGraph State, Nodes and conditional edges",
+        "Verified-retrieval loop and interrupt/resume human review",
+        "Connected to the intake channel with an n8n webhook"
       ]
     },
     {
@@ -655,17 +730,21 @@
       "chapter": "Act 3",
       "period": "2025 – present",
       "title": "Putting AI to work as a tool",
-      "org": "University of Seoul applied AI course · TeamSparta",
-      "text": "I build services that support civil-complaint work with local LLMs, RAG and agents, and assess employees' projects as an AI coach. I spend as much time measuring and recording as building."
+      "org": "University of Seoul applied AI course · Elice ABA · TeamSparta",
+      "text": "I built a civil-complaint AI alone, and with a team built a weekly nail-trend report in the Elice ABA programme. I also assess employees' projects as an AI coach. I spend as much time measuring and recording as building."
     }
   ],
   "contribution": [
+    {
+      "title": "Trend data collection and aggregation",
+      "text": "I build the pipeline from social collection through tagging and weekly aggregation to report delivery, and I decide the counting rules first."
+    },
     {
       "title": "Designing and building work agents",
       "text": "I break an agency's workflow into steps and branches, build it as a LangGraph agent, and connect it to APIs, databases and documents."
     },
     {
-      "title": "Agent evaluation",
+      "title": "Agent and model evaluation",
       "text": "I set scenario test sets and metrics first, then run the cycle of error analysis → reinforcement → re-evaluation."
     },
     {

@@ -15,6 +15,7 @@
       album: "앨범", links: "링크", contribution: "기여할 수 있는 일", contact: "연락",
       ctaFit: "직무 적합성 보기", ctaProjects: "대표 프로젝트 보기", ctaContact: "연락하기",
       featured: "대표 프로젝트",
+      photoOpen: "사진 크게 보기", photoClose: "사진 닫기",
       resume: "이력서", portfolio: "포트폴리오", all: "전체", photo: "사진", screen: "화면", site: "포트폴리오",
       contactLine: "함께 만들 일이 있다면 편하게 연락 주세요.", navLabel: "섹션 이동", langLabel: "언어 선택",
       loadError: "내용을 불러오지 못했습니다. 파일을 직접 연 경우에는 run.bat 으로 실행해 주세요.",
@@ -25,6 +26,7 @@
       album: "Album", links: "Links", contribution: "What I Can Contribute", contact: "Contact",
       ctaFit: "See role fit", ctaProjects: "See featured project", ctaContact: "Contact",
       featured: "Featured project",
+      photoOpen: "View full photo", photoClose: "Close photo",
       resume: "Resume", portfolio: "Portfolio", all: "All", photo: "photo", screen: "screenshot", site: "Portfolio",
       contactLine: "If there is something to build together, please get in touch.", navLabel: "Sections", langLabel: "Language",
       loadError: "Could not load the content. If you opened the file directly, start it with run.bat instead.",
@@ -277,12 +279,54 @@
   }
 
   // 앨범: 사진 + 장소 + 제목 + 설명. 사진이 없는 항목은 그리지 않는다.
+  // 사진을 누르면 원본을 화면에 크게 띄운다(라이트박스).
+  var lb = null, lbImg = null, lbClose = null, lbTrigger = null;
+
+  function ensureLightbox() {
+    if (lb) return lb;
+    lbImg = h("img", { alt: "" });
+    lbClose = h("button", { class: "lb-close", type: "button", onclick: closePhoto }, "×");
+    lb = h("div", {
+      class: "lb", role: "dialog", "aria-modal": "true", hidden: true,
+      onclick: function (ev) { if (ev.target === lb) closePhoto(); },
+    }, lbClose, h("div", { class: "lb-stage" }, lbImg));
+    document.body.append(lb);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && lb && !lb.hidden) closePhoto();
+    });
+    return lb;
+  }
+
+  function openPhoto(src, title, trigger) {
+    ensureLightbox();
+    lbTrigger = trigger || document.activeElement;
+    lbClose.setAttribute("aria-label", t("photoClose"));
+    lb.setAttribute("aria-label", title || t("photo"));
+    lbImg.src = asset(src);
+    lbImg.alt = title || t("photo");
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    lbClose.focus();
+  }
+
+  function closePhoto() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    document.body.classList.remove("lb-open");
+    lbImg.removeAttribute("src");
+    if (lbTrigger && lbTrigger.focus) lbTrigger.focus();
+  }
+
   function album(d) {
     var items = (d.album || []).filter(function (x) { return x && x.image; });
     if (!items.length) return null;
     return h("div", { class: "album" }, items.map(function (x) {
       return h("figure", null,
-        h("img", { src: asset(x.image), alt: x.title || t("photo"), loading: "lazy" }),
+        h("button", {
+          class: "zoom", type: "button",
+          "aria-label": (x.title ? x.title + " " : "") + t("photoOpen"),
+          onclick: function (ev) { openPhoto(x.image, x.title || t("photo"), ev.currentTarget); },
+        }, h("img", { src: asset(x.image), alt: x.title || t("photo"), loading: "lazy" })),
         h("figcaption", null,
           x.place && h("div", { class: "label" }, x.place),
           x.title && h("h3", null, x.title),

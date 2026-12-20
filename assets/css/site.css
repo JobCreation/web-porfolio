@@ -248,6 +248,27 @@ mark {
 .album h3 { margin: 4px 0 0; font-size: 19px; letter-spacing: -0.025em; line-height: 1.4; }
 .album p { margin: 6px 0 0; font-size: 15.5px; color: var(--muted); line-height: 1.65; }
 
+/* 앨범 사진 크게 보기: 사진이 버튼이 되고, 누르면 원본을 띄운다 */
+.album .zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; border-radius: var(--r-md); cursor: zoom-in; }
+.album .zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.album .zoom img { display: block; transition: filter .2s ease; }
+.album .zoom:hover img { filter: brightness(.94); }
+
+.lb {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  padding: clamp(16px, 4vw, 48px); background: rgba(8, 8, 8, .92);
+}
+.lb[hidden] { display: none; }
+.lb-stage { display: grid; place-items: center; max-width: 100%; max-height: 100%; }
+.lb img { max-width: 100%; max-height: 86vh; width: auto; height: auto; border-radius: 8px; background: #fff; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); }
+.lb-close {
+  position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px;
+  background: rgba(0, 0, 0, .35); color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.lb-close:hover, .lb-close:focus-visible { background: rgba(255, 255, 255, .18); }
+body.lb-open { overflow: hidden; }
+
 /* 링크 묶음 */
 .linkgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px 32px; }
 .linkgroups h3 { margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 17px; letter-spacing: -0.02em; }
@@ -288,7 +309,7 @@ footer.foot a { text-underline-offset: 3px; }
 /* 인쇄·PDF: 흑백 위주, 연두 면과 검정 띠는 뺀다 */
 @media print {
   body { font-size: 10.5pt; }
-  .top, .hero .cta, .side-acts, .filters, .totop, footer.foot a, .project .links, .contact .links { display: none !important; }
+  .top, .hero .cta, .side-acts, .filters, .totop, footer.foot a, .project .links, .contact .links, .lb { display: none !important; }
   .wrap { width: 100%; }
   .hero { background: none; color: var(--ink); padding: 0 0 14pt; }
   .hero h1 { font-size: 22pt; }
